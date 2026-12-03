@@ -6,9 +6,9 @@
 // Sorrend:
 //   1. ?lang=hu|en az URL-ben (pl. az app nyelve szerinti link) — erre a látogatásra dönt.
 //   2. A látogató saját választása (HU | EN kapcsoló), localStorage-ban.
-//   3. Ha nincs választás: angol (a user döntése, 2026-11-26). Magyarra a HU | EN kapcsolóval
-//      lehet váltani, és onnantól a választás megmarad. Korábban budapesti időzóna vagy magyar
-//      böngészőnyelv esetén magyar volt az alap; ezt szándékosan vettük ki.
+//   3. Ha nincs választás: magyar (a user döntése, 2026-12-03; 2026-11-26 és 2026-12-03 között
+//      angol volt). Angolra a HU | EN kapcsolóval lehet váltani, és onnantól a választás
+//      megmarad. Böngészőnyelv vagy időzóna alapján nem döntünk.
 // Keresőrobotot nem irányítunk át, különben a magyar oldalak nem kerülnének az indexbe.
 (function () {
   'use strict';
@@ -31,7 +31,7 @@
   if (/bot|crawl|spider|slurp|lighthouse|facebookexternalhit|preview/i.test(navigator.userAgent || '')) return;
 
   var param = /[?&]lang=(hu|en)\b/.exec(window.location.search);
-  var want = param ? param[1] : (stored() || 'en');
+  var want = param ? param[1] : (stored() || 'hu');
   if (want === here) return;
 
   var alt = document.querySelector('link[rel="alternate"][hreflang="' + want + '"]');
