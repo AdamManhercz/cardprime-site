@@ -685,7 +685,7 @@
       boxes =
         '<p class="muted">' + (noLabel
           ? 'A Foxpost címke nem jött létre — vidd fel kézzel a Foxpost ügyfélportálon.'
-          : 'Címke létrehozva (API): ' + esc(o.foxpostTrackingNumber || '') + ' · méret: XS') + '</p>' +
+          : 'Címke létrehozva (API): ' + esc(o.foxpostTrackingNumber || '') + ' · méret: S') + '</p>' +
         checkbox('printed', 'Kinyomtatva', f === 'printed' || f === 'handed_over', noLabel) +
         checkbox('handed_over', 'Feladva (automatában / csomagponton leadva)', f === 'handed_over', noLabel);
     }
