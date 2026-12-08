@@ -214,8 +214,7 @@
       var kpis = [
         ['Készlet (pool)', formatNum(s.poolStock), 'tasak még eladható', true],
         ['Eladott tasak', formatNum(s.packsSold), 'fizetett rendelésekben, dobozok tasakjaival együtt'],
-        ['Felhasználók', formatNum(u.total), s.users ? 'pontos szám · megerősített: ' + formatNum(u.confirmed) +
-          ' · nem megerősített: ' + formatNum(u.unconfirmed) + (u.other ? ' · egyéb: ' + formatNum(u.other) : '') : 'nem sikerült lekérdezni'],
+        ['Felhasználók', formatNum(u.total), s.users ? 'belépett, létező fiók · napi bontás: Növekedés fül' : 'nem sikerült lekérdezni'],
         ['Összes rendelés', formatNum(s.totalOrders), 'minden státusz, a lejártakkal együtt'],
         ['Fizetett rendelések', formatNum(paid), channelHint(s.paidByChannel)],
         ['Bevétel', formatHuf(s.revenueCents), 'fizetett, bruttó'],
@@ -307,12 +306,15 @@
       var f = money ? formatHuf : formatNum;
       return 'előző 7 nap: ' + f(g.prev7[field]) + ' · 30 nap: ' + f(g.last30[field]);
     };
-    var total = g.usersTotal == null ? 'összesen: nem sikerült lekérdezni' : 'összesen: ' + formatNum(g.usersTotal) +
-      (g.usersWithoutDate ? ' · dátum nélkül: ' + formatNum(g.usersWithoutDate) : '');
+    // Felhasználó = egy sor a cardprime-users táblában (első belépéskor jön létre, fióktörléskor
+    // törlődik) — az összesen és a napi új is csak innen számol (2026-12-07).
     var kpis = [
+      ['Felhasználók összesen', g.usersTotal == null ? 'nem sikerült lekérdezni' : formatNum(g.usersTotal),
+        'ma: ' + formatNum(g.days[0].newUsers) + ' · tegnap: ' + formatNum(g.days[1].newUsers) +
+        (g.usersWithoutDate ? ' · dátum nélkül: ' + formatNum(g.usersWithoutDate) : ''), true],
       ['Napi aktív (ma eddig)', formatNum(g.days[0].activeUsers), 'tegnap: ' + formatNum(g.days[1].activeUsers) +
-        ' · átlag 7 nap: ' + formatAvg(g.activeAvg7) + ' · 30 nap: ' + formatAvg(g.activeAvg30), true],
-      ['Új felhasználók (7 nap)', formatNum(g.last7.newUsers), hint('newUsers') + ' · ' + total],
+        ' · átlag 7 nap: ' + formatAvg(g.activeAvg7) + ' · 30 nap: ' + formatAvg(g.activeAvg30)],
+      ['Új felhasználók (7 nap)', formatNum(g.last7.newUsers), hint('newUsers')],
       ['Beolvasási kísérlet (7 nap)', formatNum(g.last7.scanAttempts), hint('scanAttempts')],
       ['Gyűjteménybe vett kártya (7 nap)', formatNum(g.last7.claims), hint('claims')],
       ['Elfogadott licit (7 nap)', formatNum(g.last7.bidsAccepted), hint('bidsAccepted')],
@@ -922,7 +924,7 @@
         ['Kivett / törölt fiók', formatNum(c.notInCollection), 'kivette, de az övé maradt: ' + formatNum(c.removed) + ' · fiók törölve: ' + formatNum(c.released) + ' (' + formatNum(c.deletedOwners || 0) + ' volt user)'],
         ['Gyűjtők', formatNum(c.collectors), 'akiknek most legalább 1 kártya van a gyűjteményükben'],
         ['Kártya / gyűjtő', formatAvg(c.avgCardsPerCollector), 'átlag · legtöbb: ' + formatNum(c.maxCardsPerCollector)],
-        ['Kártya / felhasználó', formatAvg(c.avgCardsPerUser), 'átlag az összes megerősített felhasználóra (' + formatNum(u.confirmed) + ')']
+        ['Kártya / felhasználó', formatAvg(c.avgCardsPerUser), 'átlag az összes felhasználóra (' + formatNum(u.total) + ')']
       ];
       $('#collection-kpis').innerHTML = colKpis.map(kpiHtml).join('');
       var rows = (c.designs || []).map(function (d) {
