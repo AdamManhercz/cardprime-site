@@ -24,13 +24,13 @@ window.CardPrimeShop = (function () {
 
   var CART_KEY = 'cardprime:cart:v1';
 
-  // A webshop főkapcsolója (2026-11-26). Amíg false: a termékoldal gombjai „Hamarosan”
+  // A webshop főkapcsolója (2026-11-26). Nyitva 2026-12-08 óta (owner). Ha false: a termékoldal gombjai „Hamarosan”
   // feliratúak és inaktívak, a pénztár zárva, és SEMMILYEN rendelés nem indul innen. A teljes
   // folyamat (kosár → createOrder → Stripe → webhook → Számlázz.hu számla) kódja kész,
   // nyitáskor csak ezt kell true-ra állítani (és a ?v= számokat emelni).
   // A ?preview a címben (pl. /shop/?preview) helyben megmutatja a nyitott felületet és a
   // pénztár lépéseit — a fizetés gombja ilyenkor is zárva marad, rendelés nem jön létre.
-  var SHOP_OPEN = false;
+  var SHOP_OPEN = true;
   var PREVIEW = /[?&]preview\b/.test(window.location.search);
 
   // Ahová szállítunk: Magyarország + a 16 GLS-es EU-ország (backend/tax.py COUNTRIES,
