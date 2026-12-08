@@ -177,6 +177,12 @@ body.menu-open .dock { opacity: 0; pointer-events: none; }
 .badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--gold);
                  box-shadow: 0 0 0 0 rgba(233,196,106,.6); animation: soon-pulse 2.4s var(--sc-ease-out) infinite; }
 @keyframes soon-pulse { 0% { box-shadow: 0 0 0 0 rgba(233,196,106,.55); } 70%, 100% { box-shadow: 0 0 0 10px rgba(233,196,106,0); } }
+/* Zöld „elérhető” változat (az app oldal, 2026-12-08) */
+.badge--live { border-color: rgba(52,211,153,.4); background: rgba(52,211,153,.08); color: #34D399; }
+.badge--live::before { background: #34D399; animation-name: live-pulse; }
+@keyframes live-pulse { 0% { box-shadow: 0 0 0 0 rgba(52,211,153,.55); } 70%, 100% { box-shadow: 0 0 0 10px rgba(52,211,153,0); } }
+/* Kép nélküli, egyoszlopos változat (az app oldal) */
+.soon--solo .soon__in { grid-template-columns: minmax(0, 1fr); }
 .soon__facts { list-style: none; margin: var(--sc-3) 0 0; padding: 0; display: grid; gap: 0; width: 100%; max-width: 52ch;
                border-top: 1px solid var(--line); }
 .soon__facts li { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line);
