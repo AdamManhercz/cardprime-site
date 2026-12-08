@@ -180,6 +180,8 @@ body.menu-open .dock { opacity: 0; pointer-events: none; }
 /* Magasabb App Store letöltés gomb (az app oldal, 2026-12-08) */
 .btn--store { padding: 18px 28px; font-size: 17px; gap: 12px; }
 .btn--store svg { width: 22px; height: 22px; }
+/* A letöltés gomb a szöveghasáb közepén */
+.store-cta { display: flex; justify-content: center; width: 100%; max-width: 52ch; }
 /* Kép nélküli, egyoszlopos változat (az app oldal) */
 .soon--solo .soon__in { grid-template-columns: minmax(0, 1fr); }
 .soon__facts { list-style: none; margin: var(--sc-3) 0 0; padding: 0; display: grid; gap: 0; width: 100%; max-width: 52ch;
