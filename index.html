@@ -513,8 +513,8 @@ dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
           <div class="layers reflect">
             <div class="slab slab--art"><div class="slab__label"><b>CardPrime</b><span>Base</span></div><div class="slab__card"><img class="art" src="/assets/cards/manhercz-base.jpg?v=20261113" width="745" height="1040" alt="Manhercz Krisztián, Base kártya" loading="lazy"></div></div>
             <div class="slab slab--art" data-k="1"><div class="slab__label"><b>CardPrime</b><span>Silver</span></div><div class="slab__card"><img class="art" src="/assets/cards/manhercz-silver.jpg?v=20261113" width="745" height="1040" alt="Manhercz Krisztián, Silver kártya" loading="lazy"></div></div>
-            <div class="slab f-gold" data-k="2"><div class="slab__label"><b>CardPrime</b><span>Számozott</span></div><div class="slab__card"><div class="face"><img class="face__mark" src="/assets/CardPrime-AppIcon-rounded-512.png" width="512" height="512" alt=""><span class="face__num">01/50</span><div class="face__plate">Játékos neve<small>Klub · Szezon</small></div></div></div></div>
-            <div class="slab f-auto" data-k="3"><div class="slab__label"><b>CardPrime</b><span>Aláírt</span></div><div class="slab__card"><div class="face"><img class="face__mark" src="/assets/CardPrime-AppIcon-rounded-512.png" width="512" height="512" alt=""><svg class="face__sig" viewBox="0 0 196 64" aria-hidden="true"><path pathLength="1" d="M6 44 C 18 8, 30 6, 30 30 S 22 58, 40 40 S 62 6, 66 26 S 60 54, 78 38 S 96 18, 100 34 S 104 50, 116 36 S 138 20, 146 34 S 160 46, 176 26 M 120 52 C 140 48, 168 46, 190 40"/></svg><div class="face__plate">Játékos neve<small>Klub · Szezon</small></div></div></div></div>
+            <div class="slab slab--art" data-k="2"><div class="slab__label"><b>CardPrime</b><span>Számozott</span></div><div class="slab__card"><img class="art" src="/assets/cards/manhercz-red-10.jpg?v=20261208" width="745" height="1040" alt="Manhercz Krisztián, számozott Red /10 kártya, 1/10" loading="lazy"></div></div>
+            <div class="slab slab--art" data-k="3"><div class="slab__label"><b>CardPrime</b><span>Aláírt</span></div><div class="slab__card"><img class="art" src="/assets/cards/manhercz-auto-1-1.jpg?v=20261208" width="745" height="1040" alt="Manhercz Krisztián, aláírt 1/1 kártya" loading="lazy"></div></div>
             <div class="band-clip" aria-hidden="true"><div class="band"></div></div>
           </div>
         </div>
@@ -522,8 +522,8 @@ dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
         <div class="peak__static" aria-hidden="true">
           <div class="slab slab--art"><div class="slab__label"><b>CardPrime</b><span>Base</span></div><div class="slab__card"><img class="art" src="/assets/cards/manhercz-base.jpg?v=20261113" width="745" height="1040" alt="" loading="lazy"></div></div>
           <div class="slab slab--art"><div class="slab__label"><b>CardPrime</b><span>Silver</span></div><div class="slab__card"><img class="art" src="/assets/cards/manhercz-silver.jpg?v=20261113" width="745" height="1040" alt="" loading="lazy"></div></div>
-          <div class="slab f-gold"><div class="slab__label"><b>CardPrime</b><span>Számozott</span></div><div class="slab__card"><div class="face"><span class="face__num">01/50</span><div class="face__plate">Játékos</div></div></div></div>
-          <div class="slab f-auto"><div class="slab__label"><b>CardPrime</b><span>Aláírt</span></div><div class="slab__card"><div class="face"><svg class="face__sig" viewBox="0 0 196 64"><path pathLength="1" d="M6 44 C 18 8, 30 6, 30 30 S 22 58, 40 40 S 62 6, 66 26 S 60 54, 78 38 S 96 18, 100 34 S 104 50, 116 36 S 138 20, 146 34 S 160 46, 176 26 M 120 52 C 140 48, 168 46, 190 40"/></svg><div class="face__plate">Játékos</div></div></div></div>
+          <div class="slab slab--art"><div class="slab__label"><b>CardPrime</b><span>Számozott</span></div><div class="slab__card"><img class="art" src="/assets/cards/manhercz-red-10.jpg?v=20261208" width="745" height="1040" alt="" loading="lazy"></div></div>
+          <div class="slab slab--art"><div class="slab__label"><b>CardPrime</b><span>Aláírt</span></div><div class="slab__card"><img class="art" src="/assets/cards/manhercz-auto-1-1.jpg?v=20261208" width="745" height="1040" alt="" loading="lazy"></div></div>
         </div>
       </div>
     </div>
@@ -684,7 +684,7 @@ dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
       }
       band.style.setProperty('--b', bandPos.toFixed(4));
       band.style.setProperty('--bo', bandOp.toFixed(3));
-      sig.style.setProperty('--sig', ease(clamp((p - SIG[0]) / (SIG[1] - SIG[0]))).toFixed(4));
+      if (sig) sig.style.setProperty('--sig', ease(clamp((p - SIG[0]) / (SIG[1] - SIG[0]))).toFixed(4));
       var gold = clamp((p - 0.40) / 0.11) * (1 - clamp((p - 0.66) / 0.1));
       var white = clamp((p - 0.66) / 0.1);
       gGold.style.opacity = gold.toFixed(3);
