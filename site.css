@@ -177,6 +177,10 @@ body.menu-open .dock { opacity: 0; pointer-events: none; }
 .badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--gold);
                  box-shadow: 0 0 0 0 rgba(233,196,106,.6); animation: soon-pulse 2.4s var(--sc-ease-out) infinite; }
 @keyframes soon-pulse { 0% { box-shadow: 0 0 0 0 rgba(233,196,106,.55); } 70%, 100% { box-shadow: 0 0 0 10px rgba(233,196,106,0); } }
+/* Zöld „Folyamatban” változat: futó kampány (prize-game, 2026-12-09) */
+.badge--live { border-color: rgba(74,222,128,.38); background: rgba(74,222,128,.08); color: #4ADE80; }
+.badge--live::before { background: #4ADE80; animation-name: live-pulse; }
+@keyframes live-pulse { 0% { box-shadow: 0 0 0 0 rgba(74,222,128,.55); } 70%, 100% { box-shadow: 0 0 0 10px rgba(74,222,128,0); } }
 /* Magasabb App Store letöltés gomb (az app oldal, 2026-12-08) */
 .btn--store { padding: 18px 28px; font-size: 17px; gap: 12px; }
 .btn--store svg { width: 22px; height: 22px; }
