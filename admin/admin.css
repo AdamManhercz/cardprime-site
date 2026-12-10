@@ -81,9 +81,11 @@ textarea { resize: vertical; }
 
 /* ---------- KPI ---------- */
 .kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
-.kpi { background: var(--sc-surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
-.kpi__label { color: var(--sc-ink-soft); font-size: 13px; }
-.kpi__value { font: 600 30px/1.2 var(--sc-font-display); margin-top: 6px; }
+/* Subgrid: egy sorban a címkék, a számok és a megjegyzések egy magasságban vannak. */
+.kpi { background: var(--sc-surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px;
+  display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+.kpi__label { color: var(--sc-ink-soft); font-size: 13px; align-self: end; }
+.kpi__value { font: 600 30px/1.2 var(--sc-font-display); margin-top: 6px; white-space: nowrap; }
 .kpi__hint { color: var(--sc-ink-soft); font-size: 12px; margin-top: 4px; }
 .kpi--accent { border-color: rgba(167,139,250,.5); }
 
