@@ -211,18 +211,20 @@
       var u = s.users || {};
       var shop = s.shop || {};
       var mix = shop.basketMix || {};
+      // Minden szám a kezdetektől számol (nincs időablak); a Növekedés fül ugyanezt a
+      // definíciót használja, ott 7/30 napra bontva és „összesen” sorral (2026-12-10).
       var kpis = [
-        ['Készlet (pool)', formatNum(s.poolStock), 'tasak még eladható', true],
+        ['Fizetett rendelések', formatNum(paid), 'eddig összesen · ' + channelHint(s.paidByChannel), true],
+        ['Bevétel', formatHuf(s.revenueCents), 'eddig összesen · fizetett, bruttó, szállítással és aukcióval', true],
+        ['Eladott doboz', formatNum(shop.boxes), 'dupla doboz = 2 doboz'],
         ['Eladott tasak', formatNum(s.packsSold), 'fizetett rendelésekben, dobozok tasakjaival együtt'],
+        ['Készlet (pool)', formatNum(s.poolStock), 'tasak még eladható'],
         ['Felhasználók', formatNum(u.total), s.users ? 'belépett, létező fiók · napi bontás: Növekedés fül' : 'nem sikerült lekérdezni'],
-        ['Összes rendelés', formatNum(s.totalOrders), 'minden státusz, a lejártakkal együtt'],
-        ['Fizetett rendelések', formatNum(paid), channelHint(s.paidByChannel)],
-        ['Bevétel', formatHuf(s.revenueCents), 'fizetett, bruttó'],
         ['Visszatérítve', formatHuf(s.refundedCents), 'refunded + cancelled']
       ];
       var basket = [
         ['Átlagos kosárérték', formatHuf(shop.avgBasketCents), 'fizetett tasak-rendelés, szállítás nélkül', true],
-        ['Eladott doboz', formatNum(shop.boxes), 'átlag ' + formatAvg(shop.avgBoxesPerOrder) + ' / rendelés'],
+        ['Doboz / rendelés', formatAvg(shop.avgBoxesPerOrder), 'átlag, dupla doboz = 2 doboz'],
         ['Eladott önálló tasak', formatNum(shop.loosePacks), 'átlag ' + formatAvg(shop.avgLoosePacksPerOrder) + ' / rendelés'],
         ['Tasak / rendelés', formatAvg(shop.avgPacksPerOrder), 'átlag, a dobozok 4 tasakjával együtt'],
         ['Kosár összetétele', formatNum(mix.looseOnly) + ' / ' + formatNum(mix.boxOnly) + ' / ' + formatNum(mix.mixed),
@@ -230,23 +232,32 @@
       ];
       $('#kpis').innerHTML = kpis.map(kpiHtml).join('');
       $('#basket-kpis').innerHTML = basket.map(kpiHtml).join('');
-      var prows = (shop.products || []).map(function (p) {
-        return '<tr><td>' + esc(p.name || p.packId) + '</td><td>' + (p.packCount > 1 ? 'doboz (' + esc(p.packCount) + ' tasak)' : 'tasak') +
-          '</td><td class="num">' + formatNum(p.quantity) + '</td><td class="num">' + formatNum(p.orders) +
+      var products = shop.products || [];
+      var prows = products.map(function (p) {
+        return '<tr><td>' + esc(p.name || p.packId) + '</td><td>' + productType(p.packCount) +
+          '</td><td class="num">' + formatNum(p.quantity) + '</td><td class="num">' + (p.packCount > 1 ? formatNum(p.boxes) : '<span class="muted">—</span>') +
+          '</td><td class="num">' + formatNum(p.quantity * p.packCount) + '</td><td class="num">' + formatNum(p.orders) +
           '</td><td class="num">' + formatHuf(p.revenueCents) + '</td><td class="num">' + share(p.revenueCents, shop.revenueCents) + '</td></tr>';
       }).join('');
-      $('#product-table').innerHTML = '<thead><tr><th>Termék</th><th>Típus</th><th class="num">Eladott db</th><th class="num">Rendelésben</th>' +
-        '<th class="num">Bevétel</th><th class="num">Arány</th></tr></thead><tbody>' +
-        (prows || '<tr><td colspan="6" class="muted">Még nincs fizetett rendelés.</td></tr>') + '</tbody>';
+      var foot = products.length ? '<tfoot><tr><th>Összesen</th><th></th><th></th><th class="num">' + formatNum(shop.boxes) +
+        '</th><th class="num">' + formatNum(shop.packs) + '</th><th class="num">' + formatNum(shop.orders) + ' rendelés</th><th class="num">' +
+        formatHuf(shop.revenueCents) + '</th><th></th></tr></tfoot>' : '';
+      $('#product-table').innerHTML = '<thead><tr><th>Termék</th><th>Típus</th><th class="num">Eladott db</th><th class="num">Doboz</th>' +
+        '<th class="num">Tasak</th><th class="num">Rendelésben</th><th class="num">Bevétel</th><th class="num">Arány</th></tr></thead><tbody>' +
+        (prows || '<tr><td colspan="8" class="muted">Még nincs fizetett rendelés.</td></tr>') + '</tbody>' + foot;
       $('#auction-meta').textContent = s.auction && s.auction.orders
         ? 'Aukció (nincs benne a fenti átlagokban): ' + formatNum(s.auction.orders) + ' rendelés, ' + formatHuf(s.auction.revenueCents)
         : '';
-      var rows = Object.keys(s.ordersByStatus).sort().map(function (st) {
+      // A lejárt (30 percig nem fizetett) rendelés nem eladás: kimarad a táblából, csak a
+      // száma látszik alatta (2026-12-10).
+      var rows = Object.keys(s.ordersByStatus).sort().filter(function (st) { return st !== 'expired'; }).map(function (st) {
         var e = s.ordersByStatus[st];
         return '<tr><td>' + badge(st) + '</td><td class="num">' + formatNum(e.count) + '</td><td class="num">' + formatHuf(e.totalCents) + '</td></tr>';
       }).join('');
       $('#status-table').innerHTML = '<thead><tr><th>Státusz</th><th class="num">Darab</th><th class="num">Összeg</th></tr></thead><tbody>' +
         (rows || '<tr><td colspan="3" class="muted">Még nincs rendelés.</td></tr>') + '</tbody>';
+      var expired = (s.ordersByStatus.expired || {}).count || 0;
+      $('#status-meta').textContent = expired ? 'Nem számolva: ' + formatNum(expired) + ' lejárt (ki nem fizetett) rendelés.' : '';
       $('#stats-meta').textContent = 'Frissítve: ' + formatDate(s.generatedAt);
     }).catch(function (e) {
       $('#kpis').innerHTML = '<p class="error">' + esc(e.message) + '</p>';
@@ -269,6 +280,12 @@
   function kpiHtml(k) {
     return '<div class="kpi' + (k[3] ? ' kpi--accent' : '') + '"><div class="kpi__label">' + esc(k[0]) +
       '</div><div class="kpi__value">' + esc(k[1]) + '</div><div class="kpi__hint">' + esc(k[2]) + '</div></div>';
+  }
+  // packCount: 1 = tasak, 4 = doboz, 8 = dupla doboz (2 doboz).
+  function productType(packCount) {
+    if (packCount <= 1) return 'tasak';
+    var boxes = Math.max(1, Math.floor(packCount / 4));
+    return (boxes > 1 ? boxes + ' doboz' : 'doboz') + ' (' + esc(packCount) + ' tasak)';
   }
   function formatAvg(n) {
     return n == null ? '—' : Number(n).toLocaleString('hu-HU', { maximumFractionDigits: 2 });
@@ -318,14 +335,20 @@
       ['Beolvasási kísérlet (7 nap)', formatNum(g.last7.scanAttempts), hint('scanAttempts')],
       ['Gyűjteménybe vett kártya (7 nap)', formatNum(g.last7.claims), hint('claims')],
       ['Elfogadott licit (7 nap)', formatNum(g.last7.bidsAccepted), hint('bidsAccepted')],
-      ['Fizetett rendelés (7 nap)', formatNum(g.last7.ordersPaid), hint('ordersPaid')],
-      ['Bevétel (7 nap)', formatHuf(g.last7.revenueCents), hint('revenueCents', true) + ' · aukcióval együtt'],
+      // Ugyanaz a definíció, mint az Áttekintésen (minden fizetett rendelés, aukcióval és
+      // pulttal); az „eddig összesen” az Áttekintés száma, a nagy szám csak az utolsó 7 nap.
+      ['Fizetett rendelés (7 nap)', formatNum(g.last7.ordersPaid), hint('ordersPaid') + allTimeHint(g, 'ordersPaid')],
+      ['Bevétel (7 nap)', formatHuf(g.last7.revenueCents), hint('revenueCents', true) + allTimeHint(g, 'revenueCents', true)],
       ['Félbehagyott fizetés (30 nap)', pct(g.last30.abandonedPct), formatNum(g.last30.ordersExpired) + ' lejárt / ' +
         formatNum(g.last30.ordersCreated) + ' indított tasak-rendelés']
     ];
     $('#growth-kpis').innerHTML = kpis.map(kpiHtml).join('');
     renderGrowthTable();
     $('#growth-meta').textContent = 'Frissítve: ' + formatDate(g.generatedAt);
+  }
+  function allTimeHint(g, field, money) {
+    if (!g.allTime) return '';
+    return ' · eddig összesen: ' + (money ? formatHuf : formatNum)(g.allTime[field]);
   }
   // Az időszakváltó a már letöltött adatból dolgozik, nem hív Lambdát.
   function renderGrowthTable() {
@@ -334,12 +357,11 @@
       return '<tr><td>' + esc(d.day) + '</td><td class="num">' + formatNum(d.activeUsers) + '</td><td class="num">' + formatNum(d.newUsers) +
         '</td><td class="num">' + formatNum(d.scanAttempts) + '</td><td class="num">' + formatNum(d.scansAuthenticated) +
         '</td><td class="num">' + formatNum(d.claims) + '</td><td class="num">' + formatNum(d.bidsAccepted) +
-        '</td><td class="num">' + formatNum(d.ordersCreated) + '</td><td class="num">' + formatNum(d.ordersPaid) +
-        '</td><td class="num">' + formatNum(d.ordersExpired) + '</td><td class="num">' + formatHuf(d.revenueCents) + '</td></tr>';
+        '</td><td class="num">' + formatNum(d.ordersPaid) + '</td><td class="num">' + formatHuf(d.revenueCents) + '</td></tr>';
     }).join('');
     $('#growth-table').innerHTML = '<thead><tr><th>Nap (UTC)</th><th class="num">Aktív</th><th class="num">Új felhasználó</th><th class="num">Beolvasás</th>' +
-      '<th class="num">Sikeres</th><th class="num">Gyűjteménybe</th><th class="num">Licit</th><th class="num">Indított rendelés</th>' +
-      '<th class="num">Fizetett</th><th class="num">Lejárt</th><th class="num">Bevétel</th></tr></thead><tbody>' + rows + '</tbody>';
+      '<th class="num">Sikeres</th><th class="num">Gyűjteménybe</th><th class="num">Licit</th>' +
+      '<th class="num">Fizetett rendelés</th><th class="num">Bevétel</th></tr></thead><tbody>' + rows + '</tbody>';
   }
 
   // ---------- heti questek (2026-11-09) ----------
@@ -731,12 +753,34 @@
       });
   }
 
+  // A dátummező (YYYY-MM-DD) helyi napot jelent: a kezdőnap éjfélétől a zárónap utáni nap
+  // éjféléig, ISO időpontként küldve (a backend createdAt-je UTC). Csak „Ettől” = onnantól
+  // máig, csak „Eddig” = a kezdetektől addig.
+  function dateRange(from, to) {
+    var start = function (s, addDays) {
+      var p = s.split('-').map(Number);
+      return new Date(p[0], p[1] - 1, p[2] + (addDays || 0)).toISOString();
+    };
+    return { from: from ? start(from) : '', to: to ? start(to, 1) : '' };
+  }
+  function todayValue() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function setOrderDays(from, to) {
+    var f = $('#order-filters');
+    f.from.value = from;
+    f.to.value = to;
+    loadOrders();
+  }
+
   function loadOrders() {
     var f = $('#order-filters');
     $('#orders-table').innerHTML = '<tbody><tr><td class="muted">Betöltés…</td></tr></tbody>';
+    var range = dateRange(f.from.value, f.to.value);
     api('listOrders', {
       status: f.status.value, content: f.content.value, carrier: f.carrier.value,
-      fulfillment: f.fulfillment.value, q: f.q.value
+      fulfillment: f.fulfillment.value, q: f.q.value, dateFrom: range.from, dateTo: range.to
     }).then(function (data) {
       var rows = data.orders.map(function (o) {
         return '<tr tabindex="0" data-id="' + esc(o.orderId) + '">' +
@@ -753,7 +797,9 @@
       }).join('');
       $('#orders-table').innerHTML = '<thead><tr><th>Rendelés</th><th>Dátum</th><th>Vevő</th><th>Tartalom</th><th class="num">Összeg</th><th>Státusz</th><th>Szállító</th><th>Feladás</th><th>Számla</th><th>Csatorna</th></tr></thead><tbody>' +
         (rows || '<tr><td colspan="10" class="muted">Nincs találat.</td></tr>') + '</tbody>';
-      $('#orders-meta').textContent = data.orders.length + ' / ' + data.total + ' rendelés';
+      $('#orders-meta').textContent = data.orders.length + ' / ' + data.total + ' rendelés' +
+        (data.paidCount != null ? ' · ebből fizetett: ' + formatNum(data.paidCount) + ' db, ' + formatHuf(data.paidCents) +
+          ', ' + formatNum(data.paidBoxes) + ' doboz' : '');
     }).catch(function (e) {
       $('#orders-table').innerHTML = '<tbody><tr><td class="error">' + esc(e.message) + '</td></tr></tbody>';
     });
@@ -1445,6 +1491,16 @@
   $('#collection-refresh').addEventListener('click', loadCollection);
   $('#card-filters').addEventListener('submit', function (ev) { ev.preventDefault(); loadCards(); });
   $('#order-filters').addEventListener('submit', function (ev) { ev.preventDefault(); loadOrders(); });
+  $('#order-days').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button[data-days]');
+    if (!b) return;
+    if (b.dataset.days === 'clear') { setOrderDays('', ''); return; }
+    var d = new Date();
+    d.setDate(d.getDate() - Number(b.dataset.days));
+    var day = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    // 0 = ma, 1 = tegnap (egy nap); 6 = az utolsó 7 nap máig.
+    setOrderDays(day, b.dataset.days === '6' ? todayValue() : day);
+  });
   $('#orders-table').addEventListener('click', function (ev) {
     var tr = ev.target.closest('tr[data-id]');
     if (tr) openOrder(tr.dataset.id);
