@@ -213,15 +213,21 @@
       var mix = shop.basketMix || {};
       // Minden szám a kezdetektől számol (nincs időablak); a Növekedés fül ugyanezt a
       // definíciót használja, ott 7/30 napra bontva és „összesen” sorral (2026-12-10).
+      // Bevétel = fizetett rendelések bruttó összege szállítási díj nélkül; a direkt
+      // (rendszeren kívüli) eladás csak az összesített értékesítésbe számít bele (2026-12-10).
+      var direct = s.directSales || [];
       var kpis = [
-        ['Fizetett rendelések', formatNum(paid), 'eddig összesen · ' + channelHint(s.paidByChannel), true],
-        ['Bevétel', formatHuf(s.revenueCents), 'eddig összesen · fizetett, bruttó, szállítással és aukcióval', true],
-        ['Eladott doboz', formatNum(shop.boxes), 'dupla doboz = 2 doboz'],
+        ['Összesített értékesítés', formatHuf(s.totalSalesCents), 'bevétel + direkt eladás, bruttó, szállítás nélkül', true],
+        ['Bevétel', formatHuf(s.revenueCents), 'fizetett rendelések: webshop, app, pult, aukció · bruttó, szállítás nélkül', true]
+      ].concat(direct.map(function (d) {
+        return ['Direkt eladás — ' + d.name, formatHuf(d.grossCents), 'bruttó, a rendszeren kívül', true];
+      })).concat([
+        ['Fizetett rendelések', formatNum(paid), channelHint(s.paidByChannel)],
+        ['Eladott doboz', formatNum(shop.boxes), 'rendszeren át · dupla doboz = 2 doboz'],
         ['Eladott tasak', formatNum(s.packsSold), 'fizetett rendelésekben, dobozok tasakjaival együtt'],
         ['Készlet (pool)', formatNum(s.poolStock), 'tasak még eladható'],
-        ['Felhasználók', formatNum(u.total), s.users ? 'belépett, létező fiók · napi bontás: Növekedés fül' : 'nem sikerült lekérdezni'],
-        ['Visszatérítve', formatHuf(s.refundedCents), 'refunded + cancelled']
-      ];
+        ['Felhasználók', formatNum(u.total), s.users ? 'belépett, létező fiók · napi bontás: Növekedés fül' : 'nem sikerült lekérdezni']
+      ]);
       var basket = [
         ['Átlagos kosárérték', formatHuf(shop.avgBasketCents), 'fizetett tasak-rendelés, szállítás nélkül', true],
         ['Doboz / rendelés', formatAvg(shop.avgBoxesPerOrder), 'átlag, dupla doboz = 2 doboz'],
@@ -338,7 +344,7 @@
       // Ugyanaz a definíció, mint az Áttekintésen (minden fizetett rendelés, aukcióval és
       // pulttal); az „eddig összesen” az Áttekintés száma, a nagy szám csak az utolsó 7 nap.
       ['Fizetett rendelés (7 nap)', formatNum(g.last7.ordersPaid), hint('ordersPaid') + allTimeHint(g, 'ordersPaid')],
-      ['Bevétel (7 nap)', formatHuf(g.last7.revenueCents), hint('revenueCents', true) + allTimeHint(g, 'revenueCents', true)],
+      ['Bevétel (7 nap)', formatHuf(g.last7.revenueCents), 'szállítás nélkül · ' + hint('revenueCents', true) + allTimeHint(g, 'revenueCents', true)],
       ['Félbehagyott fizetés (30 nap)', pct(g.last30.abandonedPct), formatNum(g.last30.ordersExpired) + ' lejárt / ' +
         formatNum(g.last30.ordersCreated) + ' indított tasak-rendelés']
     ];
@@ -798,7 +804,7 @@
       $('#orders-table').innerHTML = '<thead><tr><th>Rendelés</th><th>Dátum</th><th>Vevő</th><th>Tartalom</th><th class="num">Összeg</th><th>Státusz</th><th>Szállító</th><th>Feladás</th><th>Számla</th><th>Csatorna</th></tr></thead><tbody>' +
         (rows || '<tr><td colspan="10" class="muted">Nincs találat.</td></tr>') + '</tbody>';
       $('#orders-meta').textContent = data.orders.length + ' / ' + data.total + ' rendelés' +
-        (data.paidCount != null ? ' · ebből fizetett: ' + formatNum(data.paidCount) + ' db, ' + formatHuf(data.paidCents) +
+        (data.paidCount != null ? ' · ebből fizetett: ' + formatNum(data.paidCount) + ' db, ' + formatHuf(data.paidCents) + ' (szállítás nélkül)' +
           ', ' + formatNum(data.paidBoxes) + ' doboz' : '');
     }).catch(function (e) {
       $('#orders-table').innerHTML = '<tbody><tr><td class="error">' + esc(e.message) + '</td></tr></tbody>';
