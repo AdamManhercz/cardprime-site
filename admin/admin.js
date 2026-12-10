@@ -220,7 +220,7 @@
         ['Összesített értékesítés', formatHuf(s.totalSalesCents), 'bevétel + direkt eladás, bruttó, szállítás nélkül', true],
         ['Bevétel', formatHuf(s.revenueCents), 'fizetett rendelések: webshop, app, pult, aukció · bruttó, szállítás nélkül', true]
       ].concat(direct.map(function (d) {
-        return ['Direkt eladás — ' + d.name, formatHuf(d.grossCents), 'bruttó, a rendszeren kívül', true];
+        return ['Direkt eladás', formatHuf(d.grossCents), d.name + ' · bruttó, a rendszeren kívül', true];
       })).concat([
         ['Fizetett rendelések', formatNum(paid), channelHint(s.paidByChannel)],
         ['Eladott doboz', formatNum(shop.boxes), 'rendszeren át · dupla doboz = 2 doboz'],
