@@ -62,6 +62,8 @@
     <p class="muted" id="auction-meta"></p>
     <h3>Rendelések státusz szerint</h3>
     <div class="table-wrap"><table class="table" id="status-table"></table></div>
+    <p class="muted" id="status-meta"></p>
+    <p class="muted">Az Áttekintés minden száma a kezdetektől számol. A Növekedés fül ugyanezeket napra bontva mutatja: ott a nagy szám csak az utolsó 7 nap, az „eddig összesen” egyezik az itteni számmal.</p>
     <p class="muted" id="stats-meta"></p>
   </section>
 
@@ -105,8 +107,16 @@
           <option value="store_collected">Átvétel: átvéve</option>
         </select>
         <input name="q" type="search" placeholder="Rendelésszám, e-mail, név" aria-label="Keresés">
+        <label class="date-field">Ettől<input name="from" type="date" aria-label="Dátum ettől"></label>
+        <label class="date-field">Eddig<input name="to" type="date" aria-label="Dátum eddig (a nap végéig)"></label>
         <button class="btn" type="submit">Szűrés</button>
       </form>
+    </div>
+    <div class="filters" id="order-days" aria-label="Gyors dátumszűrő">
+      <button type="button" class="btn btn--ghost" data-days="0">Ma</button>
+      <button type="button" class="btn btn--ghost" data-days="1">Tegnap</button>
+      <button type="button" class="btn btn--ghost" data-days="6">Utolsó 7 nap</button>
+      <button type="button" class="btn btn--ghost" data-days="clear">Minden dátum</button>
     </div>
     <div class="table-wrap"><table class="table table--click" id="orders-table"></table></div>
     <p class="muted" id="orders-meta"></p>
