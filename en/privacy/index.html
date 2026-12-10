@@ -82,278 +82,356 @@ dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
       <span class="stripe" aria-hidden="true"></span>
       <span class="sc-label">Legal</span>
       <h1 class="sc-display sc-display--lg">Privacy <span class="accent">Policy</span></h1>
-      <p class="updated">Last updated: November 26, 2026</p>
+      <p class="updated">Effective: December 8, 2026 · Version: 1.0</p>
     </div>
   </header>
 
   <div class="doc">
     <nav class="toc" aria-label="On this page">
       <ol>
-        <li><a href="#who-we-are">1. Who we are</a></li>
-        <li><a href="#data">2. What data we process</a></li>
-        <li><a href="#public">3. What others can see</a></li>
-        <li><a href="#legal-basis">4. Legal basis</a></li>
-        <li><a href="#sharing">5. Who receives the data</a></li>
-        <li><a href="#transfers">6. International transfers</a></li>
-        <li><a href="#retention">7. How long we keep data</a></li>
-        <li><a href="#rights">8. Your rights</a></li>
-        <li><a href="#automated">9. Automated processing</a></li>
-        <li><a href="#children">10. Children's data</a></li>
-        <li><a href="#security">11. How we protect data</a></li>
-        <li><a href="#changes">12. Changes</a></li>
-        <li><a href="#contact">13. Contact</a></li>
+        <li><a href="#general">1. General information</a></li>
+        <li><a href="#processing">2. Data processing</a></li>
+        <li><a href="#other">3. Other processing</a></li>
+        <li><a href="#processors">4. Data processors and other recipients</a></li>
+        <li><a href="#sharing">5. Sharing of information</a></li>
+        <li><a href="#third-parties">6. Processing of third parties' personal data</a></li>
+        <li><a href="#security">7. Data security</a></li>
+        <li><a href="#rights">8. Rights and remedies</a></li>
+        <li><a href="#cookies">Cookie Notice</a></li>
       </ol>
     </nav>
 
     <article class="legal">
-      <section id="who-we-are">
-        <h2><span class="no">1.</span>Who we are</h2>
-        <p>The CardPrime mobile app and the cardprime.io website (shop, auctions, event sales) are operated by <strong>CardPrime Korlátolt Felelősségű Társaság</strong> ("CardPrime", "we"), the controller responsible for your personal data under the EU General Data Protection Regulation (GDPR).</p>
-        <ul>
-          <li>Registered office: <strong>2085 Pilisvörösvár, Semmelweis köz 1., Hungary</strong></li>
-          <li>Company registration number: <strong>13-09-248460</strong></li>
-          <li>Tax number: <strong>33096810-2-13</strong></li>
-          <li>Registry court: <strong>Pest Vármegyei Törvényszék Cégbírósága</strong></li>
-          <li>Email: <a href="mailto:info@cardprime.io">info@cardprime.io</a></li>
-        </ul>
-        <p>We have not appointed a Data Protection Officer, because our processing does not meet the thresholds of Article 37 (no large-scale or regular monitoring, and no large-scale processing of special categories of data). Send privacy questions and requests to exercise your rights to the address above.</p>
-        <p>Terms used here (Card, Digital Collection, Points, etc.) are defined in the <a href="../terms/">Terms and Conditions</a>.</p>
+      <div class="callout"><p>This is an English translation of the Hungarian notice. If the two versions differ, the Hungarian version prevails.</p></div>
+
+      <section id="intro">
+        <p>Thank you for choosing the services of CardPrime Kft.!</p>
+        <p>CardPrime Kft. operates the online shop available at cardprime.io and the application called CardPrime. Physical collectible cards and sealed card packs can be purchased on the website and in the application, and registered users can build a digital collection, collect points and take part in related prize games by scanning the unique QR codes placed on the cards.</p>
+        <p>In carrying out the above activities, CardPrime Kft. processes personal data and qualifies as a data controller.</p>
+        <p>The purpose of this document is to provide you with information, as required by law, about the personal data processed and the processing itself.</p>
+        <p>We process your personal data only in line with the purpose of the processing, to the extent, in the manner and for the period necessary for it, and in accordance with the law. To keep the data secure, we maintain a high standard of the necessary data security, technical and organisational measures.</p>
+        <p>If you have any further questions about this notice or the processing of your personal data, please feel free to contact us at any of the contact details below.</p>
       </section>
 
-      <section id="data">
-        <h2><span class="no">2.</span>What data we process</h2>
-        <p><strong>Account.</strong></p>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Data</th><th>When</th><th>Purpose</th></tr></thead>
-            <tbody>
-              <tr><td>Email address</td><td>Registration (with email, or with a Google or Apple account; Apple may provide a private relay address)</td><td>Sign-in, identifying your account, service messages</td></tr>
-              <tr><td>Username</td><td>Registration, or your first social sign-in</td><td>Shown on the leaderboard and in your public collection (see section 3)</td></tr>
-              <tr><td>Name</td><td>Only if you provide it (optional)</td><td>Your profile</td></tr>
-              <tr><td>Password</td><td>Registration with email</td><td>Authentication (stored by AWS Cognito only as a salted hash — we never see it)</td></tr>
-              <tr><td>Google or Apple account identifier</td><td>Social sign-in</td><td>Linking your account to the external sign-in; for Apple, revoking access when you delete your account</td></tr>
-              <tr><td>Sign-in log (time, platform), day of last activity</td><td>When you sign in or use the app</td><td>Security, detecting abuse</td></tr>
-              <tr><td>Push notification token</td><td>Only if you allow notifications</td><td>Sending notifications (auctions, card requests, orders)</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <p><strong>Card scanning and collection.</strong></p>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Data</th><th>When</th><th>Purpose</th></tr></thead>
-            <tbody>
-              <tr><td>Scan log: the recognised card code, time, result (successful, failed, already owned, etc.)</td><td>Every completed scan attempt, including failed ones (cancelled scans are not recorded)</td><td>Authenticating and assigning the card, the card's history, detecting counterfeits and abuse</td></tr>
-              <tr><td>Approximate location (rounded to two decimals, about 1 km)</td><td>When you scan, <strong>only if you allowed</strong> location access</td><td>Detecting counterfeits and abuse (for example, the same card scanned in two distant places within a physically implausible time)</td></tr>
-              <tr><td>Digital Collection: the Cards assigned to you, when they were added and removed</td><td>When a Card is added, removed or transferred</td><td>Keeping your collection, the card's history</td></tr>
-              <tr><td>Points, user level, leaderboard position, points history</td><td>When you do something that earns points</td><td>Points and leaderboard, prize game (Terms chapters 14 and 16)</td></tr>
-              <tr><td>Likes and weekly quest answers (duel, Top 3, survey)</td><td>If you complete them</td><td>Awarding points and, in aggregate, learning which card designs collectors like</td></tr>
-              <tr><td>Collection visibility (public or private)</td><td>When you set it</td><td>Deciding who can see your collection</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p>We do not store or send the camera image: your device reads the card code. Search runs on your device, and we never receive your search terms.</p>
-
-        <p><strong>Card requests and transfers (Terms chapter 15).</strong> We store the request (who asks for which Card, what they offer in return, its status and timestamps) and the contact details you enter, which the other party sees only after the request is accepted. Face ID or your device passcode is checked by your phone: we only learn whether the approval succeeded, and the number of failed attempts. We never receive biometric data.</p>
-
-        <p><strong>Moderation.</strong> Reports you make and reports about you, your blocks, username-filter matches, the number of rule violations and any account suspension.</p>
-
-        <p><strong>Shop purchases (in the app or on the website, also without an account).</strong> Name, email, phone number, billing address, delivery address or the chosen parcel locker/parcel point, or for in-store pickup only the billing address; country, items ordered, amounts and order status, and Stripe payment identifiers. Your card details are handled by Stripe; we do not see or store them.</p>
-
-        <p><strong>Auctions (Terms chapter 9).</strong> When you register for an auction: name, phone number, email, delivery address, shipping method and a payment method saved with Stripe (we never see the card number, only Stripe's identifier). The amount and time of your bids. Other participants do not see who you are: the bid list shows a random alias per auction.</p>
-
-        <p><strong>Prize game.</strong> We arrange prize delivery with each winner individually, and only ask for what is needed to hand over the prize.</p>
-
-        <p><strong>Event sales.</strong> If you buy at our counter at an event, we process the name and address you give for the invoice, your email (if you ask for an e-invoice) and the purchase details.</p>
-
-        <p><strong>In the app we do not</strong> collect precise or continuous location, contacts, photos from your photo library, or any advertising identifier. The app contains no analytics, advertising or crash-reporting SDK (no Firebase, Sentry, Amplitude, Mixpanel or similar), and the app's backend does not store your IP address.</p>
-
-        <p id="cookies"><strong>On our website (cardprime.io): cookies and measurement.</strong></p>
-        <p>Our website &mdash; not the app &mdash; uses Google and Meta tools to measure traffic and our advertising. <strong>No cookie is set before you choose</strong>, and analytics and marketing cookies are set only with your consent.</p>
+      <section id="general">
+        <h2><span class="no">1.</span>General information</h2>
+        <p><strong>Data Controller:</strong> CardPrime Kft. (registered office: 2085 Pilisvörösvár, Semmelweis köz 1., company registration number: 13-09-248460), which operates the website and application defined in this Privacy Notice (the “Platform”), publishes physical products, and processes personal data in connection with the services provided through the Platform.</p>
+        <p><strong>Data Subject:</strong> any natural person, and any natural person representing a legal person, whose personal data the Data Controller processes, in particular visitors, registered users, persons buying as a guest or with an account, bidders, users handling card requests, contact persons, complainants and persons concerned by a report.</p>
+        <p>Types of information collected:</p>
         <ul>
-          <li><strong>Cookie window.</strong> On your first visit a cookie window asks you to choose: accept all, continue without accepting, or choose per category under Settings &mdash; Necessary (always active), Preferences (not used at present), Statistics and Marketing. Until you choose, the website cannot be used, except for this privacy policy page. Your choice and a random consent ID are stored only in your own browser. You can see your consent ID, and change or withdraw your choice, at any time with the <a href="#cookie-settings">Cookie settings</a> link at the bottom of every page. After a withdrawal the page reloads and the tags stop running; cookies already set can be deleted in your browser. We ask again after 180 days if you accepted everything, after 30 days otherwise, or when the content of the cookie window changes.</li>
-          <li><strong>Google Tag Manager</strong> (Google Ireland Limited) loads on every page, also before you choose, and runs only the measurement tags your choice allows. When your browser downloads it, Google receives your IP address and the address of the page.</li>
-          <li><strong>Google Analytics 4 without cookies.</strong> Before you choose, and after you decline, Google Analytics sends Google a cookieless signal for each page view ("consent mode"). According to Google, it may contain the time, your browser type, the address of the previous page, your consent status, whether the link contained an ad-click ID, and a random number that is new on every page load. We use it to estimate the number of visits.</li>
-          <li><strong>Google Analytics 4 with cookies</strong>, after you accept Statistics: pages viewed, scrolling, outbound links, file downloads, videos and form interactions; your device, browser, language, approximate location and where your visit came from; and a random visitor ID. We use it to measure how the website is used.</li>
-          <li><strong>Google signals</strong> (part of Google Analytics), after you accept Marketing: if you are signed in to a Google account, Google links this measurement with your account's data, for cross-device measurement, demographics and advertising audiences.</li>
-          <li><strong>Meta Pixel</strong> (Meta Platforms Ireland Limited), after you accept Marketing: page views, automatically collected button clicks and page metadata, your browser and device, IP address and a browser ID, which Meta can match with your Facebook or Instagram account. We use it to measure and optimize our Meta ads and to build audiences. We do not send Meta your email address or phone number. A helper script for it is loaded from the <strong>jsDelivr</strong> content delivery network, which receives your IP address when your browser downloads it. For collecting and transmitting this data, CardPrime and Meta are joint controllers; Meta's own use of it is governed by Meta's privacy policy.</li>
-          <li>For visitors from the EU, Google Analytics does not log or store the IP address; Google uses it only to determine approximate location.</li>
-          <li>If you buy on the website, the order confirmation page's address contains your order number, which these tags can see if you have consented to them.</li>
+          <li><strong>Personal data:</strong> any information relating to an identified or identifiable natural person (Data Subject). An identifiable natural person is one who can be identified, directly or indirectly, in particular by reference to an identifier (such as a name, an identification number, location data, an online identifier, or one or more factors specific to the physical, physiological, genetic, mental, economic, cultural or social identity of that natural person).</li>
+          <li><strong>Non-personal data:</strong> data and information derived from usage that is not directly linked to a specific identity. The Data Controller may collect and analyse non-personal data to assess how visitors use a given service.</li>
         </ul>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Cookie</th><th>Provider</th><th>Purpose</th><th>Category</th><th>Expiry</th></tr></thead>
-            <tbody>
-              <tr><td>cw_consent</td><td>CardPrime</td><td>Stores your cookie choice and consent ID</td><td>Necessary</td><td>180 days if you accept everything, otherwise 30 days</td></tr>
-              <tr><td>_ga</td><td>Google</td><td>Distinguishes visitors</td><td>Statistics</td><td>2 years (at most 400 days in Chrome)</td></tr>
-              <tr><td>_ga_DC56QFJWRQ</td><td>Google</td><td>Keeps the state of the visit</td><td>Statistics</td><td>2 years (at most 400 days in Chrome)</td></tr>
-              <tr><td>_fbp</td><td>Meta</td><td>Identifies the browser for ad measurement</td><td>Marketing</td><td>90 days</td></tr>
-              <tr><td>_fbc</td><td>Meta</td><td>Stores the Meta ad-click ID, only if you arrived from a Meta ad</td><td>Marketing</td><td>90 days</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p><strong>What is required and what is optional:</strong> an account needs an email address and a username (plus a password if you register with email); orders and auction registration need the data listed above — without them we cannot provide the service or fulfil the order. Your name, location access and push notifications are optional: if you decline location access, scanning works the same, the abuse check just has less information.</p>
+        <p>Terms used in this Privacy Notice shall be interpreted as defined in the Data Controller's General Terms and Conditions, unless this Privacy Notice provides otherwise.</p>
+        <p><strong>1.1.</strong> The purpose of this Privacy Notice is for the Data Controller, in view of the data protection rules, to inform Data Subjects of the most important circumstances of the processing carried out by the Data Controller.</p>
+        <p><strong>1.2.</strong> The Data Controller is committed to protecting the personal data of Data Subjects and considers respect for Data Subjects' right to informational self-determination to be of particular importance.</p>
+        <p><strong>1.3.</strong> The Data Controller reserves the right to amend this Privacy Notice and will give notice of any amendment in accordance with the applicable law.</p>
+        <p><strong>1.4.</strong> The Data Controller:</p>
+        <ul>
+          <li>processes personal data lawfully, fairly and in a transparent manner in relation to the Data Subject (“lawfulness, fairness and transparency”);</li>
+          <li>collects personal data only for specified, explicit and legitimate purposes and does not process them in a manner incompatible with those purposes (“purpose limitation”);</li>
+          <li>ensures that the personal data it processes are adequate and relevant for the purposes of the processing, and limits processing to what is necessary (“data minimisation”);</li>
+          <li>ensures that the personal data it processes are accurate and kept up to date (“accuracy”);</li>
+          <li>stores personal data in a form that permits identification of Data Subjects for no longer than is necessary for the purposes of the processing (“storage limitation”);</li>
+          <li>processes personal data in a manner that ensures appropriate security of the personal data (“integrity and confidentiality”).</li>
+        </ul>
+        <p><strong>1.5.</strong> The Data Controller's data processing principles are in line with the applicable data protection legislation, in particular:</p>
+        <ul>
+          <li>the Fundamental Law of Hungary (Freedom and Responsibility, Article VI) (“Fundamental Law”);</li>
+          <li>Regulation (EU) 2016/679 of the European Parliament and of the Council of 27 April 2016 on the protection of natural persons with regard to the processing of personal data and on the free movement of such data, and repealing Directive 95/46/EC (General Data Protection Regulation) (“GDPR”);</li>
+          <li>Act CXII of 2011 on the Right to Informational Self-Determination and on Freedom of Information (“Infotv.”);</li>
+          <li>Act V of 2013 on the Civil Code (“Civil Code”);</li>
+          <li>Act XLVIII of 2008 on the Basic Requirements and Certain Restrictions of Commercial Advertising Activities (“Grt.”).</li>
+        </ul>
+        <p><strong>1.6.</strong> This Privacy Notice and other information on the Data Controller's processing are available at the Data Controller's registered office and on the Platform.</p>
+        <p><strong>1.7.</strong> If a Data Subject has a question about this Privacy Notice or the Data Controller's data processing practices, the Data Subject may contact the Data Controller by post at 2085 Pilisvörösvár, Semmelweis köz 1., by email at <a href="mailto:info@cardprime.io">info@cardprime.io</a>, or through any other contact details published by the Data Controller on the Platform.</p>
       </section>
 
-      <section id="public">
-        <h2><span class="no">3.</span>What others can see</h2>
+      <section id="processing">
+        <h2><span class="no">2.</span>Data processing</h2>
+        <p><strong>2.1.</strong> The Data Controller strives to limit its processing of personal data to what is strictly necessary; however, the processing of certain personal data is unavoidable. The Data Controller processes the personal data provided by the Data Subject and the personal data relating to the Data Subject that arise in the course of cooperation between the Data Controller and the Data Subject. The Data Controller processes the following personal data on the legal basis and for the purposes indicated:</p>
+        <p class="legal-sub"><strong>2.1.1. Contact</strong></p>
         <ul>
-          <li><strong>Leaderboard:</strong> your username, points and rank.</li>
-          <li><strong>Public collection</strong> (the default): your username and the Cards in your collection. You can make it private in Settings at any time; then nobody sees what is in your collection, and on any of your Cards "Private collector" is shown instead of your username.</li>
-          <li><strong>Card requests:</strong> the owner of the Card you request sees your username; your contact details become visible to them only after acceptance.</li>
-          <li><strong>Auctions:</strong> only your alias and bid amount; we never publish the winner's details.</li>
+          <li><strong>Purpose of processing:</strong> communicating and keeping in contact with customers and prospective customers about the services.</li>
+          <li><strong>Personal data processed:</strong> the Data Subject's email address and the content of the email communication.</li>
+          <li><strong>Legal basis:</strong> the Data Subject's consent (GDPR Article 6(1)(a)).</li>
+          <li><strong>Retention period:</strong> 2 years from the contact.</li>
         </ul>
-        <p>Other users never see your email address, name, location or scan log. Nobody can search for you by username.</p>
-        <p>Authorised CardPrime staff can see a Card's history in the admin interface — the scanner's username, the time, result and approximate location of each scan — but only to detect counterfeits and abuse, investigate complaints and moderate.</p>
+        <p class="legal-sub"><strong>2.1.2. Creating and maintaining a user account</strong></p>
+        <p><strong>Creating an account</strong></p>
+        <ul>
+          <li><strong>Purpose of processing:</strong> creating the user account, identifying the Data Subject, verifying the email address, documenting compliance with the registration conditions, and providing access to the Platform's features that require registration.</li>
+          <li><strong>Personal data processed:</strong> username, email address, for registration with an email address the salted password hash stored for authentication, internal user ID, time of registration, the fact that the Terms and Conditions were accepted, and the declaration of being at least 16 years old. The Data Controller uses a six-digit confirmation code to verify the email address and records the fact of verification. An email address and a username are mandatory; registration with an email address also requires a password.</li>
+          <li><strong>Legal basis:</strong> performance of a contract (GDPR Article 6(1)(b)), since the user account is necessary to use the services that require registration under the Terms and Conditions.</li>
+          <li><strong>Retention period:</strong> for as long as the user account exists, or until the Data Subject deletes it. When the account is deleted, the name, username, email address and authentication data processed to operate the account are deleted; the retention of data needed for other purposes is governed by the rules set out for that processing.</li>
+        </ul>
+        <p><strong>Registration with a Google account</strong></p>
+        <ul>
+          <li><strong>Purpose of processing:</strong> enabling the creation of a user account with a Google account and later sign-in to the Platform, and linking the Google account to the CardPrime account.</li>
+          <li><strong>Personal data processed:</strong> the name and email address transmitted from the Google account, the Google provider ID, the username and internal user ID of the CardPrime account, time of registration, the fact that the Terms and Conditions were accepted, and the declaration of being at least 16 years old.</li>
+          <li><strong>Legal basis:</strong> performance of a contract (GDPR Article 6(1)(b)), since the user account is necessary to use the services that require registration under the Terms and Conditions.</li>
+          <li><strong>Retention period:</strong> for as long as the user account exists, or until it is deleted.</li>
+        </ul>
+        <p><strong>Registration and sign-in with an Apple account</strong></p>
+        <ul>
+          <li><strong>Purpose of processing:</strong> enabling the creation of a user account with an Apple account and later sign-in to the Platform, and linking the Apple account to the CardPrime account.</li>
+          <li><strong>Personal data processed:</strong> the name transmitted from the Apple account, the email address or the relay email address created by Apple, the Apple provider ID, the username and internal user ID of the CardPrime account, time of registration, the fact that the Terms and Conditions were accepted, and the declaration of being at least 16 years old.</li>
+          <li><strong>Legal basis:</strong> performance of a contract (GDPR Article 6(1)(b)), since the user account is necessary to use the services that require registration under the Terms and Conditions.</li>
+          <li><strong>Retention period:</strong> for as long as the user account exists, or until it is deleted.</li>
+        </ul>
+        <p><strong>Managing the user account</strong></p>
+        <ul>
+          <li><strong>Purpose of processing:</strong> identifying and signing in the user, maintaining the user account, enabling changes to the name and username, logging access to the account, and deleting the account at the Data Subject's request.</li>
+          <li><strong>Personal data processed:</strong> optionally provided surname and first name, username, email address, password, or Google or Apple provider ID, internal user ID, time of registration, the fact that the Terms and Conditions were accepted, the declaration of being at least 16 years old, the time and platform of sign-in, and the identifier needed to deliver push notifications about auctions, card requests and orders (push token), which the Data Controller processes only if the Data Subject enables push notifications.</li>
+          <li><strong>Legal basis:</strong> performance of a contract (GDPR Article 6(1)(b)). Processing of the push token is based on the Data Subject's consent (GDPR Article 6(1)(a)), which the Data Subject may withdraw at any time by turning off push notifications.</li>
+          <li><strong>Retention period:</strong> for as long as the user account exists, or until it is deleted. The Data Controller deletes the push token from the active system at the latest when the user account is deleted.</li>
+        </ul>
+        <p class="legal-sub"><strong>2.1.3. Purchases and auctions</strong></p>
+        <ul>
+          <li><strong>Purpose of processing:</strong> receiving and confirming orders placed on the Platform (as a registered user or as a guest), processing payment, packing and shipping the ordered products, as well as registering for auctions, receiving and recording bids, determining the winner, charging the winner's payment method, handling failed charges and fulfilling the result of the auction. The purpose includes sending the related system messages and notifications, in particular the order confirmation, notifications about being outbid, an auction closing soon and winning an auction, and – if payment for a started order is not completed and the order therefore expires – a system message about the failed purchase. This message does not constitute advertising. The processing also covers in-person pickup, as well as handling withdrawal, returns and refunds.</li>
+          <li><strong>Personal data processed:</strong> name, email address, phone number, shipping and billing address, country, chosen shipping method, parcel locker or parcel point, ordered products, order amount, order and payment status, Stripe transaction ID.<br><br>For auctions, additionally: the fact and time of registering for the auction, the ID of the payment method saved with Stripe, the amount and time of bids, the bidder's internal user ID and per-auction alias, and the result of the auction. Card details are handled directly by Stripe; the Data Controller has no access to them. The data processed may also include data needed for in-person pickup, proof of return and refunds. Apple Pay can also be used for auctions; the Data Controller does not learn the card details.</li>
+          <li><strong>Legal basis:</strong> performance of a contract, or taking steps at the Data Subject's request prior to entering into a contract (GDPR Article 6(1)(b)). The legal basis for retention after performance is the legitimate interest in establishing, exercising or defending claims arising from the contract (GDPR Article 6(1)(f)).</li>
+          <li><strong>Retention period:</strong> the Data Controller processes the data related to the fulfilment of the order and the auction for 5 years from performance of the contract, i.e. until the limitation period for civil law claims expires.</li>
+        </ul>
+        <p>The Data Controller processes the address and phone number given when registering for an auction, and the ID of the payment method saved with Stripe, until the auction closes. If the charge to the winner fails, it keeps these data of the top three bidders until the manual sale process under the Terms and Conditions is closed. The Data Controller deletes the payment method ID stored in its own system for this purpose at the end of the applicable period above. The Data Controller keeps the link between the bids and the bidder (the bidder's internal user ID) for 180 days from the close of the auction. After that, the bid history (the amount and time of the bid and the bidder's per-auction alias) remains in an anonymous form that cannot be linked to the bidder. After the account is deleted, the bidder's name is not kept; the amount and time of the bid remain linked to the alias belonging to the auction.</p>
+        <p class="legal-sub"><strong>2.1.4. The digital card collection and the processing of card authentication and scan data</strong></p>
+        <ul>
+          <li><strong>Purpose of processing:</strong> scanning the QR code on the physical card and technically checking the card's authenticity, assigning the card to the user account and the digital collection, managing the collection, the card's status in the system and the history of scans and assignments, preventing, detecting and investigating unauthorised or multiple additions to collections and misuse of QR codes, and carrying out changes to the assignment in the system. If a Buyer withdraws from a purchase, the Data Controller may also use the related data to end the current digital assignment and to remove the points credited for the first scan.</li>
+          <li><strong>Personal data processed:</strong> the user's internal ID and username, the card's unique ID, the time and result of the scan, the approximate location with an accuracy of about 1 km, recorded only with permission and only at the moment of scanning, any flag indicating misuse, the time of adding a card to the collection, removing it, putting it back and changing its assignment in the system, and the internal IDs of the users currently and previously assigned to the card. The card authentication module runs on the user's device. The Data Controller logs every completed scan attempt, including failed ones; interrupted scans are not recorded. The Application does not transmit or store the camera image. Search runs on the device; search terms do not reach the Data Controller. Scanning also works without enabling location services.</li>
+          <li><strong>Legal basis:</strong> scanning Cards and operating the digital collection are part of the service under the Terms and Conditions, so the legal basis is performance of a contract (GDPR Article 6(1)(b)). Preventing, detecting and investigating misuse is based on the legitimate interest of the Data Controller and the Users (GDPR Article 6(1)(f)). Processing of the approximate location is based on the Data Subject's consent (GDPR Article 6(1)(a)), which the Data Subject may withdraw at any time by revoking the location permission.</li>
+          <li><strong>Retention period:</strong> the Data Controller processes the current data of the digital collection for as long as the account exists. Processing of location data based on consent ends when consent is withdrawn, unless the data have been deleted earlier. Processing of history after account deletion is governed by the provisions on account deletion below.</li>
+        </ul>
+        <p class="legal-sub"><strong>2.1.5. Card request (Request) and card swap (Swap)</strong></p>
+        <ul>
+          <li><strong>Purpose of processing:</strong> the feature allows Users to get in touch and to transfer the digital assignment of Cards. The Data Controller takes no part in the parties' arrangement, payment or physical handover outside the Platform, and the Application does not provide messaging between the parties.</li>
+          <li><strong>Personal data processed:</strong> the usernames and internal account IDs of the two Data Subjects, the type of request and the IDs of the requested and offered Cards, the status of the request and the details of actions (such as modification, response, approval, stopping, closing and blocking), the contact details given by the two parties, the identifier needed to deliver push notifications, and the data of the scan, the verification and the digital transfer. The contact details are provided by the parties; the other data come from the account and card records or arise while the request is handled.</li>
+        </ul>
+        <p>The Registered Digital Holder receives a push notification about the request and sees the requester's username. The requester sees the Registered Digital Holder's username only if the Digital Collection is public and neither party has blocked the other; otherwise “Private collector” is shown. The parties can see each other's contact details only after the request has been accepted.</p>
+        <p>The Registered Digital Holder approves acceptance and finalisation with Face ID or the device passcode. Verification takes place on the device; the Data Controller receives only the result of the approval and the number of failed attempts. The Data Controller does not receive biometric data. The digital assignment changes only after the requested Card has been scanned successfully and finally approved. For a Swap, the system also checks that the offered Cards are in the requester's Digital Collection, and then transfers all Cards concerned in a single operation. This closes all other requests for that Card. The operation does not change the ownership of the physical Cards, and the points credited for the first scan do not pass to the other party.</p>
+        <ul>
+          <li><strong>Legal basis:</strong> performance of a contract (GDPR Article 6(1)(b)), since the request serves the use of a feature under the Terms and Conditions.</li>
+          <li><strong>Retention period:</strong> a request can be answered within 14 days of being sent; without an answer, the request lapses. An acceptance is valid for 30 days. After a rejection, or after an accepted request is stopped, the same requester cannot send a new request for the same Card for seven days. The Data Controller deletes the contact details given for the request when the request is closed. The Data Controller keeps the other record data of the request for 30 days after it is closed, unless it must delete them earlier. This period does not apply to blocking data or to the digital transfer log that forms part of the card history. The Data Subject may withdraw a pending request at any time, and the Registered Digital Holder may reject it; in that case the request cannot be finalised. This does not affect a digital transfer that has already been finalised.</li>
+        </ul>
+        <p class="legal-sub"><strong>2.1.6. Community and gamification features</strong></p>
+        <ul>
+          <li><strong>Purpose of processing:</strong> displaying the Digital Collection, managing favourites, calculating and recording points, determining the user level, operating the leaderboard, running the weekly quests (duel, Top 3, survey) and crediting the Points earned for completing them, and enabling Cards to be liked. The Data Controller evaluates the answers given to weekly quests only in aggregate, in pseudonymised form, and does not show them to other Users. Under the Terms and Conditions the collection is public by default but can be made private in the account settings. For a public collection, other Users can see the Registered Digital Holder's username and Cards. The collection may be reachable from a Card search result; it cannot be searched by username. On the leaderboard the User appears with their username.</li>
+          <li><strong>Personal data processed:</strong> username and internal account ID, the Cards in the collection and its visibility setting, favourites, score, the reason, fact and time of points credited, user level and leaderboard position, answers given to weekly quests (the chosen Card, order or survey answer) and their time, and liked Cards.</li>
+          <li><strong>Legal basis:</strong> performance of a contract (GDPR Article 6(1)(b)), since displaying the collection, the Points, the weekly quests, likes and the leaderboard are part of the service under the Terms and Conditions.</li>
+          <li><strong>Retention period:</strong> the collection visibility setting until the setting is changed; the data related to the profile, score, leaderboard position, favourites and notifications for as long as the user account exists, or until it is deleted. When the account is deleted, the user's points are permanently deleted and the profile is removed from the leaderboard.</li>
+        </ul>
+        <p class="legal-sub"><strong>2.1.7. Processing related to prize games</strong></p>
+        <ul>
+          <li><strong>Purpose of processing:</strong> determining eligibility to take part in the prize game linked to collecting points, recording the participant's score and leaderboard position, selecting and notifying the winner or winners, handing over the prize, documenting the handover, and, if the rules of the given prize game state so in advance, publishing the winner's name or username.</li>
+          <li><strong>Personal data processed:</strong> username, internal user ID, score, leaderboard position, the fact of eligibility, the result and time of selecting the winner, the name, email address, phone number and, for delivery of a physical prize, shipping address needed to notify the winner and hand over the prize, and the details of the handover.</li>
+          <li><strong>Legal basis:</strong> the Data Subject's voluntary consent (GDPR Article 6(1)(a)).</li>
+          <li><strong>Retention period:</strong> the Data Controller processes the data used to check eligibility until the prize game closes, or until consent is withdrawn earlier. The basic score and leaderboard data are subject to the retention rules set out for the community and gamification features. The Data Controller deletes the data needed to notify the winner and hand over the prize after the handover and the settlement of any claims, unless it must delete them earlier because consent was withdrawn earlier.<br><br>The Data Subject may withdraw consent at any time. If participation, checking eligibility for the prize or handing over the prize is not possible without the data processed on the basis of the withdrawn consent, the Data Controller cannot carry out that operation; in particular, the Data Subject can no longer take part in the prize game or receive the prize. Withdrawal does not affect the lawfulness of processing before it and does not in itself affect a prize already handed over. The Data Controller stops the processing based on consent and deletes without undue delay the personal data for whose further processing there is no other legal basis.</li>
+          <li><strong>Relationship with the prize game rules:</strong> the detailed conditions of participation, the method of selecting the winner, the prizes, the procedure for notifying the winner and handing over the prize, any publication, and further circumstances of processing related to the given game may be set out in separate prize game rules. In case of any difference, the supplementary data processing provisions for the given prize game, communicated to the Data Subject in advance, prevail.</li>
+        </ul>
+        <p class="legal-sub"><strong>2.1.8. Operating the Platform, maintaining its security, and handling reports and blocks</strong></p>
+        <ul>
+          <li><strong>Purpose of processing:</strong> the secure and uninterrupted technical operation of the Platform, logging access and technical operations, troubleshooting, maintenance, backup and recovery, preventing, detecting and investigating unauthorised access, cyber attacks and other misuse, and handling reports concerning other users or collections, user blocks, the temporary automatic hiding applied on the basis of several reports pending human review, human review, and notification of the decision. Investigating reports may, to the extent necessary, include reviewing the account and the scan and assignment history, and documenting the measure taken, including restricting features, suspension or permanent deletion of the account. Temporary hiding does not in itself mean that a breach of the rules has been established, and does not lead to restriction or suspension of the account.</li>
+          <li><strong>Personal data processed:</strong> internal user ID, the time, platform and name of the sign-in and of the technical operation, the server's technical log data, the IP address and network information processed while technically serving the Platform, personal data contained in backups, the internal IDs and usernames of the reporting and the reported user, the content, time, subject and outcome of the report, the fact and time of a block, the outcome of the temporary hiding and the human review, and the content of the related notification. The server's technical logs do not contain the IP address or location data; for each request they record the internal user ID, the name of the operation and its time.</li>
+          <li><strong>Legal basis:</strong> the legitimate interest of the Data Controller and the Users in the secure operation of the Platform, the prevention of misuse and the protection of Users (GDPR Article 6(1)(f)). The Data Subject may object to processing based on this legitimate interest.</li>
+          <li><strong>Retention period:</strong> the Data Controller keeps the sign-in records and the related in-app notifications until the account is deleted, the server's technical logs for no more than 30 days, and the backups for no more than 35 days.</li>
+        </ul>
+        <p class="legal-sub"><strong>2.1.9. Direct marketing</strong></p>
+        <ul>
+          <li><strong>Purpose of processing:</strong> presenting the Data Controller's services, offers and campaigns for direct marketing purposes, and sending related marketing communications.</li>
+          <li><strong>Personal data processed:</strong> the Data Subject's name and email address.</li>
+          <li><strong>Legal basis:</strong> the Data Subject's explicit consent (GDPR Article 6(1)(a), having regard to Section 6 of the Grt.).</li>
+          <li><strong>Retention period:</strong> 10 years from consent, but the Data Subject may withdraw consent at any time in the way provided in each marketing message or by contacting the Data Controller.</li>
+        </ul>
+        <p class="legal-sub"><strong>2.1.10. Invoicing</strong></p>
+        <ul>
+          <li><strong>Purpose of processing:</strong> issuing invoices for the consideration of the services provided by the Data Controller, as required by law.</li>
+          <li><strong>Personal data processed:</strong> the Data Subject's name, address, email address, invoice number and date, date of performance, payment deadline and the name of the service.</li>
+          <li><strong>Legal basis:</strong> compliance with a legal obligation of the Data Controller (GDPR Article 6(1)(c)).</li>
+          <li><strong>Retention period:</strong> eight years from the issue of the invoice.</li>
+        </ul>
+        <p class="legal-sub"><strong>2.1.11. Enforcement of consumer rights</strong></p>
+        <ul>
+          <li><strong>Purpose of processing:</strong> handling, recording, managing and documenting matters related to the consumer's statutory rights (complaints, guarantee and warranty claims), and the communication needed for this.</li>
+          <li><strong>Personal data processed:</strong> the Data Subject's name, address, email address, invoice number and date, data relating to the service concerned, the content of the complaint and the content of the written communication between the parties.</li>
+          <li><strong>Legal basis:</strong> compliance with a legal obligation of the Data Controller (GDPR Article 6(1)(c)).</li>
+          <li><strong>Retention period:</strong> 5 years after the enforcement of the rights.</li>
+        </ul>
+        <p><strong>2.2.</strong> The Data Controller produces only aggregated statistics about the use of the Platform that cannot be linked to individuals, in particular on the results of scans and on Cards added to collections and popular Cards, and uses them to develop the service, the Platform, and new products and card series. These reports contain no data that can be linked to a user, an individual card copy, an IP address, a device or a geographical location; they therefore do not qualify as personal data, and their processing is outside the scope of the GDPR. Permanently anonymous statistics may be kept without time limit.</p>
+        <p>After an account is deleted, certain data needed to preserve the authenticity, system status and assignment history of the cards – in particular the card's unique ID, the time and result of scans, and the events related to adding to a collection, removing, putting back, swapping and changes of assignment in the system – are kept in pseudonymised form for as long as the Card is recorded on the Platform. In this process, the deleted user's internal ID is replaced by a random ID.</p>
+        <p>The user account can be deleted in the application's Settings menu under “Delete account”. Deletion is automatic and cannot be undone. The Data Controller deletes from the active system the profile and authentication data, the sign-in log, notifications, the push notification identifier, reports, blocks in both directions, likes, answers to weekly quests, card requests and auction registrations, except for data that must still be kept under another point of this notice. If the user signed in with an Apple account, the Data Controller revokes the related access. The Data Controller also deletes the payment method saved with Stripe, if any. Backups serve only to restore the database. Deleted data may remain in backups for no more than 35 days after account deletion, and are then deleted automatically. The application has no access to backups, and the Data Controller does not use them to restore individual accounts.</p>
+        <p><strong>2.3.</strong> The Data Controller does not engage in decision-making based solely on automated processing within the meaning of Article 22 of the GDPR that produces legal effects concerning the Data Subject or similarly significantly affects them, nor does it carry out profiling.</p>
       </section>
 
-      <section id="legal-basis">
-        <h2><span class="no">4.</span>Legal basis</h2>
-        <p><strong>Performance of a contract</strong> (GDPR Art. 6(1)(b)) — your account, sign-in, scanning and collection, points and leaderboard, card requests, fulfilling and shipping orders, auction registration and settlement, delivering prizes.</p>
-        <p><strong>Legal obligation</strong> (Art. 6(1)(c)) — keeping invoices and accounting records (Hungarian Act C of 2000 on Accounting, section 169), VAT and OSS returns, handling consumer complaints, and the notice mechanism for illegal content under the EU Digital Services Act.</p>
-        <p><strong>Legitimate interests</strong> (Art. 6(1)(f)) — detecting counterfeits and abuse (scan log, approximate location, card history), moderation (reports, blocks, username filter, violation count), security logs, aggregate analysis of the weekly surveys, and keeping pseudonymised history after account deletion (see section 7). These protect the authenticity of Cards, the fairness of the points competition and other users' safety, and are limited to what is needed. On the website, loading Google Tag Manager and the cookieless Google Analytics pings serve our interest in serving the site and estimating visits.</p>
-        <p><strong>Consent</strong> (Art. 6(1)(a)) — location access and push notifications (via your phone's permission prompt; withdraw any time in your phone's settings), and on the website the cookie-based Google Analytics, Google signals and Meta Pixel (withdraw via the "Cookie settings" link). The cookie that stores your choice is strictly necessary for the cookie banner to work.</p>
+      <section id="other">
+        <h2><span class="no">3.</span>Other processing</h2>
+        <p><strong>3.1.</strong> The Data Controller may occasionally process other personal data. The Data Controller provides information on processing not listed in this Privacy Notice at the time the data are collected.</p>
+        <p><strong>3.2.</strong> Courts, prosecutors, investigating authorities, authorities dealing with petty offences, administrative authorities, the Hungarian National Authority for Data Protection and Freedom of Information (“NAIH”), or other bodies authorised by law may contact the Data Controller to obtain information, data or documents, and the Data Controller will provide the requested data to the requesting authority within the limits of the law. Where the authority has specified the exact purpose and the scope of the data, the Data Controller discloses to authorities only as much personal data, and only to the extent, as is strictly necessary to achieve the purpose of the request.</p>
+      </section>
+
+      <section id="processors">
+        <h2><span class="no">4.</span>Data processors and other recipients</h2>
+        <p><strong>4.1.</strong> In providing its services, the Data Controller uses the following data processors and transfers personal data to the following other recipients:</p>
+        <p><strong>Amazon Web Services EMEA SARL (registered office: 38 Avenue John F. Kennedy, L-1855 Luxembourg, Luxembourg, contact: <a href="https://aws.amazon.com/contact-us/">https://aws.amazon.com/contact-us/</a>)</strong></p>
+        <ul>
+          <li>The Data Controller uses cloud services provided by Amazon Web Services to operate the Platform, manage user accounts, store data and provide IT infrastructure. The data of the application and the online shop are stored and processed in the AWS Stockholm region (Sweden, eu-north-1).</li>
+          <li>In this context it may have access to the following personal data: all personal data processed while the CardPrime service is used.</li>
+        </ul>
+        <p><strong>Apple Inc. (registered office: One Apple Park Way, Cupertino, California 95014, USA, contact: <a href="https://www.apple.com/legal/privacy/contact/">https://www.apple.com/legal/privacy/contact/</a>)</strong></p>
+        <ul>
+          <li>The Data Controller offers sign-in with an Apple account, and the CardPrime application is available through the Apple App Store. Push notifications sent to iOS devices are delivered by the Apple Push Notification service (APNs). Apple acts as an independent controller for its sign-in, app store and notification services.</li>
+          <li>In this context it may have access to the following personal data: name, email address, data related to the Apple ID, and technical information related to the use of the application. APNs processes the data needed to deliver notifications.</li>
+          <li>Apple is a US company that participates in the “Data Privacy Framework” programme, which under the EU adequacy decision means it is treated, from a data protection point of view, as if it were a European company.</li>
+        </ul>
+        <p><strong>Cloudflare, Inc. (registered office: 101 Townsend Street, San Francisco, California 94107, USA, contact: <a href="mailto:privacyquestions@cloudflare.com">privacyquestions@cloudflare.com</a>)</strong></p>
+        <ul>
+          <li>The Data Controller uses Cloudflare's services to operate the cardprime.io website and keep it secure.</li>
+          <li>In this context it may have access to the following personal data: technical data generated while the website is used, in particular the IP address and related network information.</li>
+          <li>Cloudflare is a US company that participates in the “Data Privacy Framework” programme, which under the EU adequacy decision means it is treated, from a data protection point of view, as if it were a European company.</li>
+        </ul>
+        <p><strong>Expo (650 Industries, Inc.) (registered office: 624 University Avenue, Palo Alto, California 94301, USA, contact: <a href="https://expo.dev/contact">https://expo.dev/contact</a>)</strong></p>
+        <ul>
+          <li>The Data Controller uses Expo's service to relay in-app push notifications. Expo forwards notifications intended for iOS devices to Apple's notification service. The application downloads software updates through Expo's update service (EAS Update).</li>
+          <li>In this context it may have access to the following personal data: the push notification identifier (push token), the text of the notification, and other technical data needed to deliver notifications. When updates are downloaded, Expo learns the device's IP address, platform and technical data about the application version.</li>
+          <li>Expo is a US company that participates in the “Data Privacy Framework” programme, which under the EU adequacy decision means it is treated, from a data protection point of view, as if it were a European company.</li>
+        </ul>
+        <p><strong>FoxPost Zrt. (registered office: 3300 Eger, Maklári út 119., contact: <a href="mailto:info@foxpost.hu">info@foxpost.hu</a>)</strong></p>
+        <ul>
+          <li>The Data Controller may use FoxPost's services to deliver ordered products.</li>
+          <li>In this context it may have access to the following personal data: name, email address, phone number, shipping address, and the details of the chosen parcel locker.</li>
+        </ul>
+        <p><strong>GLS General Logistics Systems Hungary Kft. (registered office: 2351 Alsónémedi, GLS Európa utca 2., contact: <a href="mailto:adatvedelem@gls-hungary.com">adatvedelem@gls-hungary.com</a>)</strong></p>
+        <ul>
+          <li>The Data Controller may use GLS's services to deliver ordered products. Delivery within Hungary and to other EU Member States is arranged through the Data Controller's MyGLS account and GLS partner.</li>
+          <li>In this context it may have access to the following personal data: name, email address, phone number, shipping address, and the details of the chosen parcel point or parcel locker.</li>
+        </ul>
+        <p><strong>Google LLC (registered office: 1600 Amphitheatre Pkwy, Mountain View, California 94043, USA, contact: <a href="mailto:dpo-google@google.com">dpo-google@google.com</a>).</strong></p>
+        <ul>
+          <li>The Data Controller uses Google Workspace for email and communication, and offers sign-in with a Google account.</li>
+          <li>In this context it may have access to the following personal data: name, email address, the content of communications, and data related to signing in with a Google account.</li>
+          <li>Google LLC is a US company that participates in the “Data Privacy Framework” programme, which under the EU adequacy decision means it is treated, from a data protection point of view, as if it were a European company.</li>
+        </ul>
+        <p><strong>Jura-Trade Kft. (registered office: 1125 Budapest, Fészek utca 3., contact: <a href="mailto:ugyelet@jura.hu">ugyelet@jura.hu</a>)</strong></p>
+        <ul>
+          <li>The Data Controller uses authentication technology provided by Jura-Trade Kft. to check the authenticity of cards.</li>
+          <li>According to the Data Controller's information, the authentication module runs on the user's device and does not transmit personal data to the provider.</li>
+        </ul>
+        <p><strong>KBOSS.hu Kft. (Számlázz.hu) (registered office: 1031 Budapest, Záhony utca 7., contact: <a href="mailto:info@szamlazz.hu">info@szamlazz.hu</a>)</strong></p>
+        <ul>
+          <li>The Data Controller uses the Számlázz.hu online invoicing system to issue invoices. The Data Controller transmits the invoice data required by law to the Hungarian National Tax and Customs Administration (NAV) through the Számlázz.hu system.</li>
+          <li>In this context it may have access to the following personal data: name, billing address, email address, and any other personal data shown on the invoice.</li>
+        </ul>
+        <p><strong>K.O.H. Sportscards LTD Magyarországi fióktelepe (Hungarian branch; registered office: 1051 Budapest, Apáczai Csere János utca 17., tax number: 32048979-2-13).</strong></p>
+        <ul>
+          <li>For in-person pickup, the Data Controller passes the buyer's name and order number to the pickup location so that the parcel can be handed over.</li>
+        </ul>
+        <p><strong>Stripe Payments Europe Ltd. (registered office: 1 Grand Canal Street Lower, Grand Canal Dock, Dublin, D02 H210, Ireland, contact: <a href="https://stripe.com/contact">https://stripe.com/contact</a>)</strong></p>
+        <ul>
+          <li>The Data Controller uses Stripe's services to process payment transactions.</li>
+          <li>In this context it may have access to the following personal data: name, email address, billing address, transaction data, and other data needed to complete the payment. Card details are handled directly by Stripe.</li>
+        </ul>
+        <p><strong>Resend (Plus Five Five, Inc.) (registered office: 2261 Market Street #5039, San Francisco, California 94114, USA, contact: <a href="mailto:support@resend.com">support@resend.com</a>)</strong></p>
+        <ul>
+          <li>The Data Controller uses Resend's services to send system messages, registration confirmation codes and order confirmations.</li>
+          <li>In this context it may have access to the following personal data: name, email address, and the content of the messages sent.</li>
+          <li>Resend is a US company that participates in the “Data Privacy Framework” programme, which under the EU adequacy decision means it is treated, from a data protection point of view, as if it were a European company.</li>
+        </ul>
+        <p><strong>O.K.V. Accounting Kft.</strong></p>
+        <ul>
+          <li>O.K.V. Accounting Kft. provides accounting services to the Data Controller. In connection with this task it may have access to the following personal data: the Data Subject's name and address, and any other personal data shown on the invoice passed to it.</li>
+        </ul>
       </section>
 
       <section id="sharing">
-        <h2><span class="no">5.</span>Who receives the data</h2>
-        <p>We do not sell or rent your data. Only the following receive it, and only as far as their task requires.</p>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Recipient</th><th>Role</th><th>Data</th></tr></thead>
-            <tbody>
-              <tr><td>Amazon Web Services EMEA SARL</td><td>Processor: hosting, database, sign-in (Cognito), system email</td><td>All app and shop data, in the EU (Stockholm)</td></tr>
-              <tr><td>Stripe Payments Europe, Ltd.</td><td>Payment provider (also an independent controller for the payment)</td><td>Name, email, amount, card details (seen only by Stripe), the saved payment method for auctions</td></tr>
-              <tr><td>KBOSS.hu Kft. (Számlázz.hu)</td><td>Processor: invoicing; forwards invoice data to the Hungarian Tax Authority (NAV) as required by law</td><td>Name, billing address, email, purchase details</td></tr>
-              <tr><td>Our accountant</td><td>Processor: bookkeeping</td><td>Invoices and accounting records</td></tr>
-              <tr><td>FoxPost Zrt.</td><td>Delivery</td><td>Name, phone, email, the chosen locker or delivery address</td></tr>
-              <tr><td>GLS General Logistics Systems Hungary Kft. (via our MyGLS account and GLS partner)</td><td>Delivery in Hungary and to the EU</td><td>Name, phone, email, delivery address or parcel point</td></tr>
-              <tr><td>King of Hoops store (1051 Budapest, Apáczai Csere János u. 17.)</td><td>In-store pickup point</td><td>Your name and order number, so they can hand over the parcel</td></tr>
-              <tr><td>Resend (Plus Five Five, Inc.)</td><td>Processor: email delivery (confirmation codes, order confirmations, notifications)</td><td>Email address, message content</td></tr>
-              <tr><td>Expo (650 Industries, Inc.)</td><td>Processor: relaying push notifications to Apple</td><td>Push token, notification text</td></tr>
-              <tr><td>Apple Inc., Google</td><td>Independent controllers: Apple/Google sign-in, Apple Push Notification service, App Store</td><td>Data needed for sign-in and notifications, under their own policies</td></tr>
-              <tr><td>Cloudflare, Inc.</td><td>Serving the website</td><td>Technical visit data (e.g. IP address)</td></tr>
-              <tr><td>Google, Meta, jsDelivr</td><td>Website only, as described under cookies</td><td>See section 2</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p>The provider of the card-verification technology receives no personal data from scans. We disclose data to authorities or courts only where the law requires it.</p>
+        <h2><span class="no">5.</span>Sharing of information</h2>
+        <p><strong>5.1.</strong> The Data Controller reserves the right to transfer all such information to any organisation into which the service provider merges, with which it combines, or to which it transfers it as part of a corporate restructuring in the future, so that the third party can continue some or all of these tasks.</p>
       </section>
 
-      <section id="transfers">
-        <h2><span class="no">6.</span>International transfers</h2>
-        <p>App and shop data is stored and processed inside the European Union, in AWS's <strong>eu-north-1 (Stockholm, Sweden)</strong> region.</p>
-        <p>Some providers may also process data in the United States: <strong>Stripe</strong>, <strong>Resend</strong>, <strong>Expo</strong>, and on the website <strong>Google</strong> and <strong>Meta</strong>. Such transfers rely on certification under the EU–U.S. Data Privacy Framework and the European Commission's adequacy decision, or, where that does not apply, on the European Commission's Standard Contractual Clauses (SCCs).</p>
-      </section>
-
-      <section id="retention">
-        <h2><span class="no">7.</span>How long we keep data</h2>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Data</th><th>Retention</th></tr></thead>
-            <tbody>
-              <tr><td>Account, profile, collection, points, likes, weekly answers, sign-in log, push token</td><td>Until you delete your account</td></tr>
-              <tr><td>Orders, invoices, won-auction data</td><td>8 years (accounting obligation)</td></tr>
-              <tr><td>Bids (amount, time)</td><td>8 years; after account deletion without your name, linked only to the auction alias</td></tr>
-              <tr><td>Auction registration (address, phone, saved payment method)</td><td>Until the auction closes. If charging the winner fails, the top three bidders' data is kept until the manual sale under Terms section 9.8 is closed.</td></tr>
-              <tr><td>Contact details in a card request</td><td>Deleted when the request closes</td></tr>
-              <tr><td>Card request record</td><td>30 days after it closes</td></tr>
-              <tr><td>Scan log and card ownership history</td><td>As part of the Card's history, for as long as the Card is registered on the Platform; pseudonymised after account deletion (see below)</td></tr>
-              <tr><td>Reports and blocks</td><td>Until you delete your account or lift the block</td></tr>
-              <tr><td>Server logs</td><td>30 days</td></tr>
-              <tr><td>Prize game winners' data</td><td>Until the prize is handed over, or as long as the law requires</td></tr>
-              <tr><td>Website cookies</td><td>As in the cookie table in section 2</td></tr>
-              <tr><td>Website Google Analytics data</td><td>Up to 14 months</td></tr>
-              <tr><td>Google signals data</td><td>Up to 26 months, or less if the Google Analytics retention is shorter</td></tr>
-              <tr><td>Meta Pixel data</td><td>Under Meta's own retention rules</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p><strong>What happens when you delete your account.</strong> Deletion in the app is automatic, not a manual or delayed process:</p>
-        <ul>
-          <li>we <strong>delete</strong> your profile, sign-in data (Cognito), sign-in log, notifications, reports and blocks in both directions, auction registrations, likes, weekly answers, card requests and your username; for Apple sign-in we revoke Apple access, and we delete the payment method saved with Stripe;</li>
-          <li>your <strong>points</strong> are lost for good (Terms chapter 14);</li>
-          <li>the Cards in your collection <strong>remain taken</strong>: nobody else can add a deleted account's Card to their collection;</li>
-          <li>in card histories and the scan log your account is replaced by a <strong>pseudonymous identifier</strong> that does not identify you; closed auctions keep your alias;</li>
-          <li><strong>orders and invoices</strong> are kept for 8 years because of the accounting obligation.</li>
-        </ul>
-        <p><strong>Backups.</strong> Our database has point-in-time recovery enabled, which continuously keeps a rolling <strong>35-day</strong> window so we can restore the system after an outage, a faulty deployment or accidental data loss. It is a whole-database safety net, not a per-user archive: individual records cannot be removed from it, so for up to 35 days after deletion your data may still exist in this recovery window. The app cannot access it, we never use it to serve or restore individual accounts, and it expires automatically.</p>
-      </section>
-
-      <section id="rights">
-        <h2><span class="no">8.</span>Your rights</h2>
-        <p>Under the GDPR you have the right to:</p>
-        <ul>
-          <li><strong>access</strong> the data we hold about you;</li>
-          <li><strong>rectify</strong> inaccurate data (you can change your name and username in the app);</li>
-          <li><strong>erasure</strong> — except data we must keep by law (invoices);</li>
-          <li><strong>restrict</strong> processing in certain cases;</li>
-          <li><strong>object</strong> to processing based on our legitimate interests (section 4);</li>
-          <li><strong>withdraw consent</strong> at any time: location and notifications in your phone's settings, website cookies via the "Cookie settings" link at the bottom of every page. Withdrawal does not affect the lawfulness of earlier processing;</li>
-          <li><strong>data portability</strong> — receiving the data you gave us in a machine-readable format;</li>
-          <li><strong>lodge a complaint</strong> with the supervisory authority: <strong>Nemzeti Adatvédelmi és Információszabadság Hatóság (NAIH)</strong>, 1055 Budapest, Falk Miksa utca 9–11., Hungary, naih.hu; or with the authority of your own EU/EEA country of residence. You may also go to court.</li>
-        </ul>
-        <div class="callout">
-          <p><strong>Deleting your account:</strong> in the app under Settings → Delete account. Everything described in section 7 happens immediately and automatically. It cannot be undone.</p>
-        </div>
-        <p>For any other request, or if you cannot access the app, email <a href="mailto:info@cardprime.io">info@cardprime.io</a>. We reply within one month at the latest.</p>
-      </section>
-
-      <section id="automated">
-        <h2><span class="no">9.</span>Automated processing</h2>
-        <p>We do not profile you and do not use artificial intelligence on your personal data. The following automatic steps are part of how the service works:</p>
-        <ul>
-          <li><strong>Card verification.</strong> When you scan, the system checks that the Card's QR code is genuine.</li>
-          <li><strong>First scanner wins.</strong> A Card not yet assigned to anyone goes to the first person who scans it successfully (Terms chapter 3).</li>
-          <li><strong>Auctions.</strong> The highest valid bid wins, and after closing the system automatically charges the winner's saved payment method (Terms chapter 9). Stripe runs its own fraud checks on payments.</li>
-          <li><strong>Abuse flag.</strong> If a Card's scans show a physically implausible place and time, the system sets an internal flag. That alone triggers no action.</li>
-          <li><strong>Report threshold and username filter.</strong> If several different users report the same content, it is hidden until a human reviews it; the system does not accept offensive usernames.</li>
-        </ul>
-        <p>Only a person can decide to suspend or delete an account. You can contest any outcome at <a href="mailto:info@cardprime.io">info@cardprime.io</a>.</p>
-      </section>
-
-      <section id="children">
-        <h2><span class="no">10.</span>Children's data</h2>
-        <p>CardPrime is for collectors aged <strong>16 and over</strong> — in Hungary this is also the age from which a person can consent on their own to an online service processing their personal data.</p>
-        <p><strong>How we apply the requirement.</strong> Being at least 16 is a condition of the <a href="../terms/#f2">Terms</a> (section 2.10), which you accept when you register. By doing so and by continuing to use CardPrime you declare that you meet it. We deliberately do <strong>not</strong> ask for your date of birth and do <strong>not</strong> verify age with identity documents: collecting documents from every user would gather far more personal data than it could ever protect. Here the declaration is the proportionate measure, and we call it exactly what it is: <strong>a declaration, not verification.</strong></p>
-        <p>Because we do not verify, we cannot rule out that someone under 16 uses CardPrime despite the requirement. What we do:</p>
-        <ul>
-          <li>we never knowingly collect data from anyone under 16;</li>
-          <li>if we learn that an account belongs to someone under 16, we delete it as described in section 7;</li>
-          <li>anyone — including a parent or guardian — can report such an account to <a href="mailto:info@cardprime.io">info@cardprime.io</a> and exercise the rights in section 8 on the child's behalf.</li>
-        </ul>
-        <p>If you are between 16 and 18, please make sure your parent or guardian knows you use the app, especially if you buy something or bid in an auction.</p>
+      <section id="third-parties">
+        <h2><span class="no">6.</span>Processing of third parties' personal data</h2>
+        <p><strong>6.1.</strong> If the Data Subject provides personal data of third parties, it is the Data Subject's responsibility to obtain the consent needed for the disclosure or to satisfy another legal basis, and to inform the Data Controller of any related change. Data Subjects should refrain from providing third parties' personal data unless the disclosure is necessary for the performance of a contract with the Data Controller.</p>
       </section>
 
       <section id="security">
-        <h2><span class="no">11.</span>How we protect your data</h2>
+        <h2><span class="no">7.</span>Data security</h2>
+        <p><strong>7.1.</strong> The Data Controller treats personal data confidentially and, taking into account the state of the art, the nature of the personal data and the risks, takes all measures that guarantee the security of the data and protect against unauthorised access, alteration, transmission, disclosure, deletion or destruction, as well as accidental destruction, damage and loss of availability, whether caused by human activity or by physical or environmental factors. To ensure data security and the technical reliability of the data processing system, the Data Controller in particular does the following:</p>
+        <p>The Data Controller selects and operates the IT tools used to process personal data in providing its services, and carries out electronic data processing and record-keeping by means of computer programs, in such a way that the data processed:</p>
         <ul>
-          <li>All communication between the app, the website and our servers uses <strong>HTTPS/TLS</strong>.</li>
-          <li>The database and storage are encrypted at rest; we never see your password, and only Stripe handles your card details.</li>
-          <li>Completing a card request requires Face ID or your device passcode.</li>
-          <li>Every server-side component runs on the principle of <strong>least privilege</strong>, and only authorised staff can access the admin interface.</li>
+          <li>are accessible to those authorised (availability),</li>
+          <li>are authentic and their authentication is ensured (authenticity of processing),</li>
+          <li>can be shown to be unaltered (data integrity),</li>
+          <li>are protected against unauthorised access (data confidentiality).</li>
         </ul>
-        <p>No system is perfectly secure, and we do not claim otherwise. If a personal data breach is likely to result in a risk to your rights and freedoms, we report it to the NAIH within 72 hours and inform you as required by GDPR Articles 33–34.</p>
+        <p>The Data Controller protects its IT systems with a firewall and anti-virus protection and, to protect personal data, monitors incoming and outgoing electronic communications.</p>
+        <p>When processing personal data and administering the data processing system, the Data Controller ensures through further measures:</p>
+        <ul>
+          <li>the prevention of unauthorised data entry,</li>
+          <li>the prevention of the use of data processing systems by unauthorised persons by means of data transmission equipment,</li>
+          <li>that it can be checked and established to which bodies personal data have been or may be transmitted by means of data transmission equipment,</li>
+          <li>that it can be checked and established which personal data were entered into the data processing systems, when and by whom,</li>
+          <li>that installed systems can be restored in the event of a malfunction, and</li>
+          <li>that errors occurring during processing are reported.</li>
+          <li>that data can be retrieved from the data processing system only by a person with appropriate authorisation, within the scope of that authorisation.</li>
+        </ul>
+        <p>The Data Controller ensures that the origin of data can be identified at all times. The Data Controller checks and measures the accuracy and authenticity of data by means of its IT system.</p>
+        <p>The Data Controller classifies and treats personal data as confidential data. The Data Controller restricts access to personal data by granting authorisation levels and ensures that only the competent staff have access to documents in ongoing work and processing.</p>
+        <p>The Data Controller ensures that documents containing personal data are kept securely locked away and that the data and the devices and documents carrying them receive appropriate physical protection. The Data Controller ensures that computer systems and other data storage locations are accessible at its registered office and on the relevant server.</p>
+        <p>The Data Controller maintains its computer systems at regular intervals and ensures a level of security appropriate to the state of the art. The Data Controller also ensures that data receive appropriate protection during changes to the data processing system, for the period of the technical change or development. To this end, the Data Controller prepares separate documentation at regular intervals and whenever the data processing system is changed. The Data Controller ensures that the roles of maintaining and developing the data processing system are filled.</p>
+        <p><strong>7.2.</strong> If, despite the data security measures provided by the Data Controller, the data processing system or the data are damaged or harmed, the Data Controller will notify the competent authorities and the Data Subject, and will take all necessary steps to restore the integrity and protection of the data processing system and the data.</p>
       </section>
 
-      <section id="changes">
-        <h2><span class="no">12.</span>Changes to this policy</h2>
-        <p>If we materially change what data we collect or how we use it, we will update this policy and notify you in the app or by email. Earlier versions are available on request.</p>
-        <p>This policy is published in Hungarian and English; if they differ, the Hungarian version prevails.</p>
+      <section id="rights">
+        <h2><span class="no">8.</span>Rights and remedies</h2>
+        <p><strong>8.1.</strong> The Data Subject has the right:</p>
+        <ul>
+          <li><strong>to access personal data:</strong> at the Data Subject's request, the Data Controller provides information on the data processed about the Data Subject, by the Data Controller as controller and/or by a processor on the Data Controller's behalf, if the conditions of Article 15 of the GDPR are met.</li>
+          <li><strong>to request rectification of personal data:</strong> the Data Controller rectifies the Data Subject's personal data if they are inaccurate or incomplete and the correct data are available to the Data Controller.</li>
+          <li><strong>to request erasure of personal data (right to be forgotten):</strong> the Data Controller erases all personal data if the conditions of Article 17 of the GDPR are met.</li>
+          <li><strong>to restriction of processing:</strong> the Data Controller restricts the processing of personal data if the conditions of Article 18 of the GDPR are met.</li>
+          <li><strong>to data portability:</strong> the Data Subject is entitled to receive the personal data concerning them, which they have provided to the Data Controller, in a structured, commonly used and machine-readable format, if the processing is based on consent or on a contract and is carried out by automated means.</li>
+          <li><strong>to object to processing:</strong> the Data Subject may object at any time, on grounds relating to their particular situation, to processing based on legitimate interest (GDPR Article 6(1)(f)). In that case the Data Controller may no longer process the personal data unless there are compelling legitimate grounds that override the Data Subject's interests, rights and freedoms, or the processing is for the establishment, exercise or defence of legal claims (GDPR Article 21). Where the Data Subject objects to direct marketing, the personal data may no longer be processed for that purpose.</li>
+          <li><strong>to withdraw consent:</strong> where processing is based on consent, the Data Subject may withdraw consent at any time without giving reasons. Withdrawal does not affect the lawfulness of processing based on consent before its withdrawal (GDPR Article 7(3)).</li>
+        </ul>
+        <p><strong>8.2.</strong> The Data Controller informs the Data Subject without undue delay, and in any event within one month of receipt of the request, of the action taken on a request sent to the contact point specified in point 1.7. Where necessary, taking into account the complexity and number of requests, this period may be extended by two further months. The Data Controller informs the Data Subject of any such extension within one month of receipt of the request, together with the reasons for the delay. Where the Data Subject makes the request by electronic means, the Data Controller provides the information by electronic means where possible, unless otherwise requested by the Data Subject. If the Data Controller does not take action on the Data Subject's request, it informs the Data Subject without delay, and at the latest within one month of receipt of the request, of the reasons for not taking action and of the possibility of lodging a complaint with a supervisory authority and seeking a judicial remedy.</p>
+        <p><strong>8.3.</strong> The Data Subject's right to a remedy:</p>
+        <ul>
+          <li><strong>lodging a complaint with a supervisory authority:</strong> without prejudice to any other administrative or judicial remedy, the Data Subject has the right to lodge a complaint with the supervisory authority (Hungarian National Authority for Data Protection and Freedom of Information: address: 1055 Budapest, Falk Miksa utca 9-11., tel.: +36(1)391-1400, fax: +36(1)391-1410, email: <a href="mailto:ugyfelszolgalat@naih.hu">ugyfelszolgalat@naih.hu</a>, website: <a href="https://naih.hu/index.html">https://naih.hu/index.html</a>) if the processing of personal data has infringed their rights.</li>
+          <li><strong>right to a judicial remedy:</strong> without prejudice to any available administrative or non-judicial remedy, including the right to lodge a complaint with a supervisory authority, the Data Subject has the right to a judicial remedy if they consider that their rights under the data protection rules have been infringed as a result of improper processing of their personal data. The Data Controller must compensate any damage caused to the Data Subject by unlawful processing of the Data Subject's data or by a breach of data security requirements. The Data Controller is exempt from liability if the damage was caused by an unavoidable cause outside the scope of the processing. The Data Controller is not obliged to compensate damage to the extent that it resulted from the Data Subject's intentional or grossly negligent conduct.</li>
+        </ul>
       </section>
 
-      <section id="contact">
-        <h2><span class="no">13.</span>Contact</h2>
-        <div class="callout">
-          <p><strong>CardPrime Korlátolt Felelősségű Társaság</strong><br>
-          Registered office: <strong>2085 Pilisvörösvár, Semmelweis köz 1., Hungary</strong><br>
-          Company reg. no.: <strong>13-09-248460</strong> · Tax no.: <strong>33096810-2-13</strong><br>
-          Email: <a href="mailto:info@cardprime.io">info@cardprime.io</a></p>
-        </div>
-        <p>Supervisory authority: Nemzeti Adatvédelmi és Információszabadság Hatóság (NAIH), naih.hu</p>
+      <section id="cookies">
+        <h2>Cookie Notice</h2>
+        <p>The Data Controller uses cookies to operate the Website. Cookies are data packets placed on the Data Subject's computer or other browsing device when visiting the Website. This is needed because, if the Data Subject's browser returns a previously saved cookie, the provider handling the cookie can link the Data Subject's current visit to previous ones, but only with respect to the content of the Website and primarily to improve the user experience.</p>
+        <p>The Service Provider may use the following categories of cookies on the Website:</p>
+        <ul>
+          <li><strong>necessary cookies:</strong> cookies strictly necessary for transmitting data or for providing a service explicitly requested by the Data Subject;</li>
+          <li><strong>preference cookies:</strong> they remember individual settings. The Website currently does not use such cookies;</li>
+          <li><strong>statistics cookies:</strong> they measure the use of the Website and may be used only with the Data Subject's consent;</li>
+          <li><strong>marketing cookies:</strong> they measure and target advertising and may be used only with the Data Subject's consent.</li>
+        </ul>
+        <p>The Data Subject may also block cookies on their own computer or other browsing device, or in the settings of the browser used to access the Website (usually under Tools/Settings/Privacy/Cookies). Blocking strictly necessary cookies in the browser may limit how the Website works. The Data Subject can find more information about cookies on the website of the Interactive Advertising Bureau Europe.</p>
+        <p>On the first visit, the Data Subject may accept or reject non-necessary cookies in the cookie settings window, or decide by category. The choice and a random consent ID are stored by the browser. The Data Subject can change their decision and withdraw consent at any time under “Cookie settings” in the Website footer. On withdrawal the page reloads and the consent-based measurement tags stop; cookies already set can be deleted in the browser. The Data Controller asks for a new choice after 180 days if all categories were accepted, otherwise after 30 days, and whenever the content of the cookie settings window changes.</p>
+        <p><strong>Web measurement.</strong> The Data Controller uses Google and Meta services to measure the use of the Website and the effectiveness of advertising. These measurement tools do not operate in the Application. Google Tag Manager (Google Ireland Limited) loads even before the cookie settings are chosen; at that point Google receives the Data Subject's IP address and the address of the page opened. Before a choice is made and after statistics cookies are rejected, Google Analytics 4 (GA4) sends cookieless pings to Google to estimate the number of visits. These pings may include, among other things, the time of the page view, the browser type, the address of the previous page and the consent status.</p>
+        <p>With consent to statistics cookies, the Data Controller uses GA4 to learn how Data Subjects use the Website. Measurement covers page views, actions taken on the Website, and data on the browser, the device and the approximate location.</p>
+        <p>If the marketing category is enabled, the Data Controller uses Google signals and the Meta Pixel. If the Data Subject is signed in to their Google account, Google may link the measurement to the account data for cross-device measurement and for building advertising audiences. The Meta Pixel (Meta Platforms Ireland Limited) helps measure and optimise advertising using page views, certain clicks, the IP address, and browser and device data. When the Meta Pixel's helper script is downloaded, jsDelivr receives the Data Subject's IP address. The Data Controller and Meta act as joint controllers for the collection and transmission of Pixel data. The order number contained in the address of the order confirmation page may be seen by the measurement tags that run with the Data Subject's consent.</p>
+        <p>With marketing consent, the Website also sends data about the purchase process – the products viewed and added to the cart, the order value and the order number – to Google Analytics and Meta. For this, the browser stores the order value locally, in the browser's storage, until payment is completed. The Google tag forwards the email address, phone number and address entered at checkout to Google in encrypted (hashed) form, to measure the effectiveness of advertising. Without consent, these data are not transmitted.</p>
+        <p>Personal data may be transferred to the United States when Google and Meta services are used. The European Commission's adequacy decision applies if the US recipient is an active participant in the EU–US Data Privacy Framework and its certification covers the transfer concerned.</p>
+        <p>GA4 measurement data are kept for no more than 14 months. Google signals data are kept for no more than 26 months, or for the shorter GA4 retention period if one is set. Meta Pixel data are subject to Meta's own retention rules. These periods apply to the measurement data, not to the expiry of individual cookies.</p>
+        <p>The Website uses the following cookies, by provider:</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Cookie</th><th>Provider</th><th>Purpose</th><th>Category</th><th>Expiry</th></tr></thead>
+          <tbody>
+            <tr><td>cw_consent</td><td>CardPrime</td><td>Stores the cookie choice and the consent ID.</td><td>Necessary</td><td>180 days if all categories are accepted, otherwise 30 days</td></tr>
+            <tr><td>_ga</td><td>Google</td><td>Distinguishes visitors.</td><td>Statistics</td><td>2 years (at most 400 days in Chrome)</td></tr>
+            <tr><td>_ga_DC56QFJWRQ</td><td>Google</td><td>Keeps the state of the visit.</td><td>Statistics</td><td>2 years (at most 400 days in Chrome)</td></tr>
+            <tr><td>_fbp</td><td>Meta</td><td>Identifies the browser for ad measurement.</td><td>Marketing</td><td>90 days</td></tr>
+            <tr><td>_fbc</td><td>Meta</td><td>Stores the ID of a click on a Meta ad, if the Data Subject arrived from such an ad.</td><td>Marketing</td><td>90 days</td></tr>
+          </tbody>
+        </table></div>
       </section>
+
 
       <nav class="related" aria-label="Related pages">
+        <a href="players/"><b>Notice for persons on the cards</b><span>Privacy notice for the athletes, coaches and other persons who appear on player cards</span></a>
         <a href="../terms/"><b>Terms of Service</b><span>The Terms and Conditions: account, scanning, purchases, auctions, points and the prize game</span></a>
         <a href="../support/"><b>Support</b><span>Answers to common questions, plus how to reach us for anything else</span></a>
         <a href="../refund-policy/"><b>Refund &amp; Shipping</b><span>Shipping options and fees, the 14-day right to withdraw, and how refunds and returns work</span></a>
