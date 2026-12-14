@@ -54,15 +54,25 @@
       <h2>Áttekintés</h2>
       <button type="button" class="btn btn--ghost" id="stats-refresh">Frissítés</button>
     </div>
-    <div class="kpis" id="kpis"></div>
-    <h3>Kosár — fizetett tasak-rendelések</h3>
-    <div class="kpis" id="basket-kpis"></div>
-    <h3>Termékek szerint</h3>
-    <div class="table-wrap"><table class="table" id="product-table"></table></div>
-    <p class="muted" id="auction-meta"></p>
-    <h3>Rendelések státusz szerint</h3>
-    <div class="table-wrap"><table class="table" id="status-table"></table></div>
-    <p class="muted" id="status-meta"></p>
+    <nav class="subtabs" role="tablist" aria-label="Áttekintés aloldalai">
+      <button type="button" class="subtab" role="tab" data-sub="summary" aria-selected="true">Összesítés</button>
+      <button type="button" class="subtab" role="tab" data-sub="products" aria-selected="false">Kosár és termékek</button>
+      <button type="button" class="subtab" role="tab" data-sub="statuses" aria-selected="false">Rendelések státusz szerint</button>
+    </nav>
+    <div class="subview" data-sub="summary">
+      <div class="kpis" id="kpis"></div>
+    </div>
+    <div class="subview" data-sub="products" hidden>
+      <h3>Kosár — fizetett tasak-rendelések</h3>
+      <div class="kpis" id="basket-kpis"></div>
+      <h3>Termékek szerint</h3>
+      <div class="table-wrap"><table class="table" id="product-table"></table></div>
+      <p class="muted" id="auction-meta"></p>
+    </div>
+    <div class="subview" data-sub="statuses" hidden>
+      <div class="table-wrap"><table class="table" id="status-table"></table></div>
+      <p class="muted" id="status-meta"></p>
+    </div>
     <p class="muted">Az Áttekintés minden száma a kezdetektől számol. A bevétel sehol nem tartalmazza a szállítási díjat. A Növekedés fül ugyanezeket napra bontva mutatja: ott a nagy szám csak az utolsó 7 nap, az „eddig összesen” egyezik az itteni bevétellel (a direkt eladás nélkül, mert az nem rendelés).</p>
     <p class="muted" id="stats-meta"></p>
   </section>
@@ -128,34 +138,51 @@
       <h2>Gyűjtemény</h2>
       <button type="button" class="btn btn--ghost" id="collection-refresh">Frissítés</button>
     </div>
-    <h3>Hitelesítések (beolvasások)</h3>
-    <div class="kpis" id="scan-kpis"></div>
-    <div class="table-wrap"><table class="table" id="scan-days"></table></div>
-    <h3>Kártyák és gyűjtemények</h3>
-    <div class="kpis" id="collection-kpis"></div>
-    <h3>Dizájnok szerint</h3>
-    <div class="table-wrap"><table class="table" id="design-table"></table></div>
-    <h3>Ranglista</h3>
-    <div class="table-wrap"><table class="table" id="leaderboard-table"></table></div>
-    <div class="head">
-      <h3>Kártyák</h3>
-      <form class="filters" id="card-filters">
-        <select name="state" aria-label="Kártyák szűrése">
-          <option value="scanned">Legalább egyszer beolvasott</option>
-          <option value="unscanned">Még nem beolvasott</option>
-          <option value="left">Kivett / törölt fiók</option>
-        </select>
-        <input name="q" type="search" placeholder="SKU, játékos, dizájn" aria-label="Keresés">
-        <button class="btn" type="submit">Szűrés</button>
-      </form>
-      <form class="filters" id="history-lookup">
-        <input name="sku" required placeholder="SKU előzménye" aria-label="Kártya előzményének megnyitása SKU alapján">
-        <button class="btn btn--ghost" type="submit">Előzmény</button>
-      </form>
+    <nav class="subtabs" role="tablist" aria-label="Gyűjtemény aloldalai">
+      <button type="button" class="subtab" role="tab" data-sub="scans" aria-selected="true">Beolvasások</button>
+      <button type="button" class="subtab" role="tab" data-sub="scanusers" aria-selected="false">Felhasználónként</button>
+      <button type="button" class="subtab" role="tab" data-sub="cards" aria-selected="false">Kártyák és dizájnok</button>
+      <button type="button" class="subtab" role="tab" data-sub="leaderboard" aria-selected="false">Ranglista</button>
+      <button type="button" class="subtab" role="tab" data-sub="cardlist" aria-selected="false">Kártyalista</button>
+    </nav>
+    <div class="subview" data-sub="scans">
+      <div class="kpis" id="scan-kpis"></div>
+      <h3>Napi bontás</h3>
+      <div class="table-wrap"><table class="table" id="scan-days"></table></div>
     </div>
-    <p class="muted">Egy kártya sorára kattintva megnyílik a teljes tulajdonosi és beolvasási története.</p>
-    <div class="table-wrap"><table class="table table--click" id="cards-table"></table></div>
-    <p class="muted" id="cards-meta"></p>
+    <div class="subview" data-sub="scanusers" hidden>
+      <p class="muted">Csak akinek már volt beolvasása. Sikertelen = ismeretlen kód + SDK hiba. A törölt fiókok beolvasásai nincsenek benne.</p>
+      <div class="table-wrap"><table class="table" id="scan-users-table"></table></div>
+    </div>
+    <div class="subview" data-sub="cards" hidden>
+      <div class="kpis" id="collection-kpis"></div>
+      <h3>Dizájnok szerint</h3>
+      <div class="table-wrap"><table class="table" id="design-table"></table></div>
+    </div>
+    <div class="subview" data-sub="leaderboard" hidden>
+      <div class="table-wrap"><table class="table" id="leaderboard-table"></table></div>
+    </div>
+    <div class="subview" data-sub="cardlist" hidden>
+      <div class="head">
+        <h3>Kártyák</h3>
+        <form class="filters" id="card-filters">
+          <select name="state" aria-label="Kártyák szűrése">
+            <option value="scanned">Legalább egyszer beolvasott</option>
+            <option value="unscanned">Még nem beolvasott</option>
+            <option value="left">Kivett / törölt fiók</option>
+          </select>
+          <input name="q" type="search" placeholder="SKU, játékos, dizájn" aria-label="Keresés">
+          <button class="btn" type="submit">Szűrés</button>
+        </form>
+        <form class="filters" id="history-lookup">
+          <input name="sku" required placeholder="SKU előzménye" aria-label="Kártya előzményének megnyitása SKU alapján">
+          <button class="btn btn--ghost" type="submit">Előzmény</button>
+        </form>
+      </div>
+      <p class="muted">Egy kártya sorára kattintva megnyílik a teljes tulajdonosi és beolvasási története.</p>
+      <div class="table-wrap"><table class="table table--click" id="cards-table"></table></div>
+      <p class="muted" id="cards-meta"></p>
+    </div>
     <p class="muted" id="collection-meta"></p>
   </section>
 
@@ -193,18 +220,25 @@
     </div>
     <p class="muted" id="weekly-season"></p>
     <div id="weekly-check"></div>
-    <div class="kpis" id="weekly-kpis"></div>
-    <h3>Hány questet teljesítettek</h3>
-    <div class="table-wrap"><table class="table" id="weekly-completion"></table></div>
-    <h3>Napi válaszok</h3>
-    <div class="table-wrap"><table class="table" id="weekly-daily"></table></div>
-    <div class="head">
-      <h3>Questek</h3>
+    <nav class="subtabs" role="tablist" aria-label="Heti questek aloldalai">
+      <button type="button" class="subtab" role="tab" data-sub="summary" aria-selected="true">Összesítés</button>
+      <button type="button" class="subtab" role="tab" data-sub="daily" aria-selected="false">Napi válaszok</button>
+      <button type="button" class="subtab" role="tab" data-sub="quests" aria-selected="false">Questek</button>
+    </nav>
+    <div class="subview" data-sub="summary">
+      <div class="kpis" id="weekly-kpis"></div>
+      <h3>Hány questet teljesítettek</h3>
+      <div class="table-wrap"><table class="table" id="weekly-completion"></table></div>
+    </div>
+    <div class="subview" data-sub="daily" hidden>
+      <div class="table-wrap"><table class="table" id="weekly-daily"></table></div>
+    </div>
+    <div class="subview" data-sub="quests" hidden>
       <div class="filters">
         <select id="weekly-week" aria-label="Hét"></select>
       </div>
+      <div id="weekly-quests"></div>
     </div>
-    <div id="weekly-quests"></div>
     <p class="muted">A számok a névtelen összesítőből jönnek, ezért az azóta törölt fiókok válaszait is tartalmazzák. A napi bontás, a teljesítés, a „miért” a választott oldal szerint, a Top 3 helyezései, a szöveges válaszok és a CSV a még meglévő válaszokból készül, így ezek kisebbek lehetnek. A CSV-ben a válaszadó csak egy szezononkénti álnév (R-…): össze lehet kötni egy ember válaszait, de nem derül ki, ki az.</p>
     <p class="muted" id="weekly-meta"></p>
   </section>
@@ -239,12 +273,20 @@
       </div>
     </div>
     <div class="kpis" id="requests-kpis"></div>
-    <h3>Kimenetel</h3>
-    <div class="table-wrap"><table class="table" id="requests-outcomes"></table></div>
-    <h3>Lezárás oka</h3>
-    <div class="table-wrap"><table class="table" id="requests-reasons"></table></div>
-    <h3>Napi bontás (utolsó 30 nap)</h3>
-    <div class="table-wrap"><table class="table" id="requests-daily"></table></div>
+    <nav class="subtabs" role="tablist" aria-label="Kérelmek aloldalai">
+      <button type="button" class="subtab" role="tab" data-sub="outcomes" aria-selected="true">Kimenetel</button>
+      <button type="button" class="subtab" role="tab" data-sub="reasons" aria-selected="false">Lezárás oka</button>
+      <button type="button" class="subtab" role="tab" data-sub="daily" aria-selected="false">Napi bontás (30 nap)</button>
+    </nav>
+    <div class="subview" data-sub="outcomes">
+      <div class="table-wrap"><table class="table" id="requests-outcomes"></table></div>
+    </div>
+    <div class="subview" data-sub="reasons" hidden>
+      <div class="table-wrap"><table class="table" id="requests-reasons"></table></div>
+    </div>
+    <div class="subview" data-sub="daily" hidden>
+      <div class="table-wrap"><table class="table" id="requests-daily"></table></div>
+    </div>
     <p class="muted">A napló 2026-11-12-től számol. A lejárt kérelmet a rendszer nem jelöli külön: ami a határidején túl még nyitott, az itt lejártként szerepel. Sikertelen átadás: a tulajdonos telefonján a Face ID vagy a kód nem volt megerősíthető a véglegesítésnél.</p>
     <p class="muted" id="requests-meta"></p>
   </section>

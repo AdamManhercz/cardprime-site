@@ -44,6 +44,14 @@ code { font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; color: var
 .tab[aria-selected="true"] { background: var(--sc-surface-2); color: var(--sc-ink); }
 #logout { margin-left: auto; }
 
+/* ---------- al-oldalak (egy fő fülön belül) ---------- */
+.subtabs { display: flex; gap: 4px; overflow-x: auto; margin: 4px 0 20px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.subtab { background: none; border: 1px solid transparent; color: var(--sc-ink-soft); font: 500 13px/1 var(--sc-font-text);
+          padding: 9px 14px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+.subtab:hover { color: var(--sc-ink); }
+.subtab[aria-selected="true"] { border-color: var(--line); background: var(--sc-surface); color: var(--sc-ink); }
+.subtab:focus-visible { outline: 2px solid var(--sc-ink); outline-offset: 2px; }
+
 /* ---------- gombok ---------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 18px; border-radius: 999px;
        border: 1px solid transparent; background: var(--sc-accent); color: var(--sc-accent-ink);

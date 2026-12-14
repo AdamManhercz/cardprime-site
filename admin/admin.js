@@ -990,6 +990,23 @@
       $('#scan-kpis').innerHTML = '<p class="error">' + esc(e.message) + '</p>';
     });
 
+    // Beolvasások felhasználónként (scanUserStats, 2026-12-14): csak akinek már volt
+    // beolvasása; sikertelen = ismeretlen kód + SDK hiba. Törölt fiókok nincsenek benne.
+    $('#scan-users-table').innerHTML = '<tbody><tr><td class="muted">Betöltés…</td></tr></tbody>';
+    api('scanUserStats').then(function (data) {
+      var dash = '<span class="muted">—</span>';
+      var rows = (data.users || []).map(function (u) {
+        return '<tr><td>' + (u.username ? esc(u.username) : dash) + '</td><td>' + (u.fullName ? esc(u.fullName) : dash) +
+          '</td><td>' + (u.email ? esc(u.email) : dash) + '</td><td class="num">' + formatNum(u.attempts) +
+          '</td><td class="num">' + formatNum(u.authenticated) + '</td><td class="num">' + formatNum(u.failed) + '</td></tr>';
+      }).join('');
+      $('#scan-users-table').innerHTML = '<thead><tr><th>Felhasználónév</th><th>Teljes név</th><th>E-mail</th>' +
+        '<th class="num">Beolvasás</th><th class="num">Sikeres</th><th class="num">Sikertelen</th></tr></thead><tbody>' +
+        (rows || '<tr><td colspan="6" class="muted">Még senkinek nem volt beolvasása.</td></tr>') + '</tbody>';
+    }).catch(function (e) {
+      $('#scan-users-table').innerHTML = '<tbody><tr><td class="error">' + esc(e.message) + '</td></tr></tbody>';
+    });
+
     $('#leaderboard-table').innerHTML = '<tbody><tr><td class="muted">Betöltés…</td></tr></tbody>';
     api('leaderboard', { limit: 100 }).then(function (data) {
       var rows = data.entries.map(function (e) {
@@ -1477,6 +1494,21 @@
   $('#tabs').addEventListener('click', function (ev) {
     var t = ev.target.closest('.tab');
     if (t) switchView(t.dataset.view);
+  });
+  // Al-oldalak (2026-12-14): egy fő fülön belül mindig csak egy blokk látszik. Csak
+  // megjelenítés: a fül adatai egyszerre töltődnek be, az alfül-váltás nem kér újra adatot.
+  document.querySelectorAll('.subtabs').forEach(function (nav) {
+    nav.addEventListener('click', function (ev) {
+      var t = ev.target.closest('.subtab');
+      if (!t) return;
+      var view = nav.closest('.view');
+      nav.querySelectorAll('.subtab').forEach(function (b) {
+        b.setAttribute('aria-selected', b === t ? 'true' : 'false');
+      });
+      view.querySelectorAll('.subview').forEach(function (v) {
+        v.hidden = v.dataset.sub !== t.dataset.sub;
+      });
+    });
   });
   $('#stats-refresh').addEventListener('click', loadStats);
   $('#growth-refresh').addEventListener('click', loadGrowth);
