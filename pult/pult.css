@@ -2,6 +2,10 @@
 .head__right { display: flex; align-items: center; gap: 12px; }
 .product__unit { font-size: 13px; color: var(--sc-ink-soft); margin-top: 2px; }
 
+/* a kezelő neve a fejlécben; hosszú név se tolja szét a sávot */
+.operator { display: inline-flex; align-items: center; gap: 5px; max-width: 100%; white-space: nowrap; }
+.operator strong { max-width: 180px; overflow: hidden; text-overflow: ellipsis; }
+
 /* lépésenkénti varázsló: egyszerre egy lépés látszik, a Vissza/Tovább sáv alul mindig kéznél van */
 #view-sale { max-width: 1040px; margin: 0 auto; }
 .steps ol { list-style: none; margin: 0 0 16px; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
@@ -99,8 +103,6 @@ label.check.paid { background: rgba(233,196,106,.1); border: 1px solid rgba(233,
 .due { display: grid; justify-items: center; gap: 6px; padding: 8px 0 20px; text-align: center; }
 .due strong { font: 600 clamp(44px, 7vw, 64px)/1 var(--sc-font-display); font-variant-numeric: tabular-nums; }
 .due__note { font-size: 14px; }
-.pay-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 14px; align-items: end; }
-.pay-row label:not(.check) { margin: 0; }
 
 .btn--big { width: 100%; min-height: 60px; font-size: 17px; border-radius: 16px; }
 .result .row .btn--big { width: auto; flex: 1 1 220px; }
@@ -116,7 +118,7 @@ label.check.paid { background: rgba(233,196,106,.1); border: 1px solid rgba(233,
 @media (max-width: 640px) {
   .grid { grid-template-columns: 1fr; }
   .span-2 { grid-column: auto; }
-  .review, .pay-row, .consents { grid-template-columns: 1fr; }
+  .review, .consents { grid-template-columns: 1fr; }
   .btn--nav { min-width: 0; padding: 11px 14px; }
   .btn--submit { min-width: 0; flex: 1; }
   .wizard__mid strong { font-size: 16px; }

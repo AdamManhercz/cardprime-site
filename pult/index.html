@@ -19,6 +19,7 @@
     <img src="/assets/CardPrime-wordmark-transparent.png" alt="CardPrime">
     <span class="tag">Pult</span>
   </span>
+  <button type="button" class="btn btn--ghost operator" id="operator" hidden>Kezelő: <strong id="operator-name"></strong> · Csere</button>
   <button type="button" class="btn btn--ghost" id="logout" hidden>Kilépés</button>
 </header>
 
@@ -37,6 +38,18 @@
       </div>
       <button class="btn" type="submit">Belépés</button>
       <p class="error" id="login-error" role="alert"></p>
+    </form>
+  </section>
+
+  <!-- kezelő: belépés után egyszer, nem eladásonként; a fejlécből bármikor cserélhető -->
+  <section class="view login" id="view-seller" hidden>
+    <form class="card login__card" id="seller-form" autocomplete="off" novalidate>
+      <span class="stripe"></span>
+      <h1>Ki a kezelő?</h1>
+      <p class="muted">Ez a név kerül minden eladáshoz, amíg le nem cseréled.</p>
+      <label>Kezelő neve<input name="seller" id="seller" autocomplete="off" maxlength="60" required aria-describedby="seller-error"></label>
+      <button class="btn" type="submit">Tovább az eladáshoz</button>
+      <p class="error" id="seller-error" role="alert"></p>
     </form>
   </section>
 
@@ -119,11 +132,8 @@
           <label class="pay__opt"><input type="radio" name="paymentMethod" value="cash"><span>Készpénz</span></label>
           <label class="pay__opt"><input type="radio" name="paymentMethod" value="card"><span>Bankkártya</span></label>
         </fieldset>
-        <div class="pay-row">
-          <label>Eladó neve<input name="seller" id="seller" autocomplete="off" maxlength="60" required></label>
-          <label class="check paid"><input type="checkbox" name="paid" required>
-            <span id="paid-text">A fizetés megtörtént.</span></label>
-        </div>
+        <label class="check paid"><input type="checkbox" name="paid" required>
+          <span id="paid-text">A fizetés megtörtént.</span></label>
       </section>
 
       <!-- lépésváltó sáv: mindig látszik, nem kell legörgetni a gombért -->
