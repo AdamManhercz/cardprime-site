@@ -14,7 +14,8 @@
   };
   var COGNITO_URL = 'https://cognito-idp.' + CONFIG.region + '.amazonaws.com/';
   var TOKEN_KEY = 'cpPultToken';        // saját munkamenet, független az admin oldalétól
-  var SELLER_KEY = 'cpPultSeller';      // az utolsó eladó neve, hogy ne kelljen minden eladásnál beírni
+  var SELLER_KEY = 'cpPultSeller';      // az utolsó kezelő neve: csak előtölti a „Ki a kezelő?” képernyőt
+  var SHIFT_KEY = 'cpPultOperator';     // a belépés után megadott kezelő, erre a munkamenetre
   var POS_GROUP = 'pult';
   var CASH_STEP_CENTS = 500;            // készpénz: 5 Ft-ra kerekített végösszeg (a backend is ellenőrzi)
 
@@ -29,6 +30,7 @@
   var $ = function (sel) { return document.querySelector(sel); };
   var state = {
     token: null, challenge: null,
+    seller: '',        // a belépés után megadott kezelő, minden eladáshoz ez megy
     step: 1,           // a varázsló aktuális lépése (1–5)
     products: [], poolStock: 0, cart: {},
     requestId: null,   // egy eladás = egy azonosító; újrapróbáláskor UGYANAZ megy újra
@@ -96,14 +98,20 @@
   }
   function logout() {
     state.token = null;
-    try { sessionStorage.removeItem(TOKEN_KEY); } catch (e) { /* nincs teendő */ }
+    state.seller = '';  // a következő belépő adja meg a saját nevét
+    try { sessionStorage.removeItem(TOKEN_KEY); sessionStorage.removeItem(SHIFT_KEY); } catch (e) { /* nincs teendő */ }
     showLogin();
   }
   function loadSeller() {
     try { return localStorage.getItem(SELLER_KEY) || ''; } catch (e) { return ''; }
   }
   function saveSeller(v) {
-    try { localStorage.setItem(SELLER_KEY, v); } catch (e) { /* nincs teendő */ }
+    state.seller = v;
+    try { localStorage.setItem(SELLER_KEY, v); sessionStorage.setItem(SHIFT_KEY, v); } catch (e) { /* csak memóriában marad */ }
+  }
+  // Oldalfrissítés után ne kérdezzük újra, amíg ugyanaz a munkamenet él.
+  function loadShift() {
+    try { return sessionStorage.getItem(SHIFT_KEY) || ''; } catch (e) { return ''; }
   }
 
   function cognito(target, body) {
@@ -168,7 +176,7 @@
       }
       form.reset();
       saveToken(data.AuthenticationResult.IdToken);
-      showApp();
+      showSeller();
     }).catch(function (e) {
       errEl.textContent = e.message;
     }).then(function () { busy(btn, false); });
@@ -218,14 +226,42 @@
   // ---------- nézetek ----------
   function showLogin() {
     $('#view-sale').hidden = true;
+    $('#view-seller').hidden = true;
+    $('#operator').hidden = true;
     $('#logout').hidden = true;
     $('#view-login').hidden = false;
   }
+  // Belépés után, illetve a fejléc „Csere” gombjára. A megkezdett eladás (kosár, vevő) megmarad.
+  function showSeller() {
+    $('#view-login').hidden = true;
+    $('#view-sale').hidden = true;
+    $('#operator').hidden = true;
+    $('#logout').hidden = false;
+    $('#view-seller').hidden = false;
+    $('#seller-error').textContent = '';
+    var input = $('#seller');
+    input.value = state.seller || loadSeller();
+    input.focus();
+    input.select();
+  }
+  function onSeller(ev) {
+    ev.preventDefault();
+    var name = $('#seller').value.trim();
+    if (!name) {
+      $('#seller-error').textContent = 'Írd be a kezelő nevét.';
+      $('#seller').focus();
+      return;
+    }
+    saveSeller(name);
+    showApp();
+  }
   function showApp() {
     $('#view-login').hidden = true;
+    $('#view-seller').hidden = true;
+    $('#operator-name').textContent = state.seller;
+    $('#operator').hidden = false;
     $('#view-sale').hidden = false;
     $('#logout').hidden = false;
-    $('#seller').value = loadSeller();
     if (!addr.data) loadAddressData();
     loadProducts();
     goto(state.step);
@@ -395,7 +431,6 @@
     if (n === LAST_STEP) {
       if (!paymentMethod()) return 'Válaszd ki a fizetési módot.';
       if (paymentMethod() === 'cash' && total % CASH_STEP_CENTS) return 'Készpénznél a végösszegnek 5 Ft-ra kell végződnie.';
-      if (!$('#seller').value.trim()) return 'Írd be az eladó nevét.';
       if (!form.paid.checked) return 'Pipáld be, hogy a fizetés megtörtént.';
     }
     return '';
@@ -455,12 +490,10 @@
       return;
     }
     errEl.textContent = '';
-    var form = ev.target;
-    var seller = $('#seller').value.trim();
-    saveSeller(seller);
+    var form = $('#sale-form');  // nem ev.target: kattintásnál az a gomb, nem az űrlap
     if (!state.requestId) state.requestId = newRequestId();
     var payload = {
-      operator: seller,  // a backend „soldBy”-ként tárolja: ki adta el
+      operator: state.seller,  // a backend „soldBy”-ként tárolja: ki adta el
       requestId: state.requestId,
       paymentMethod: paymentMethod(),
       items: Object.keys(state.cart).map(function (id) { return { packId: id, quantity: state.cart[id] }; }),
@@ -544,13 +577,11 @@
 
   function onRetryInvoice() {
     var order = state.lastOrder;
-    var seller = $('#seller').value.trim();
     if (!order) return;
-    if (!seller) { toast('Írd be az eladó nevét.'); return; }
     if (!window.confirm('Megnézted a Számlázz.hu-ban, hogy nincs még számla erről az eladásról (' + order.orderNumber + ')?')) return;
     var btn = $('#retry-invoice');
     busy(btn, true);
-    api('retryPosInvoice', { orderId: order.orderId, operator: seller }).then(function (data) {
+    api('retryPosInvoice', { orderId: order.orderId, operator: state.seller }).then(function (data) {
       showResult(data.order, false);
     }).catch(function (e) {
       if (e.status !== 401) toast(errorText(e));
@@ -561,7 +592,6 @@
     var form = $('#sale-form');
     form.reset();
     form.country.value = 'HU';
-    $('#seller').value = loadSeller();  // az eladó marad a következő eladásra is
     addr.cityAuto = '';
     $('#postal-hint').textContent = '';
     $('#street-hint').textContent = '';
@@ -693,6 +723,8 @@
     }).join('');
     $('#login-form').addEventListener('submit', onLogin);
     $('#logout').addEventListener('click', logout);
+    $('#seller-form').addEventListener('submit', onSeller);
+    $('#operator').addEventListener('click', function () { if (!state.sending) showSeller(); });
     $('#products').addEventListener('click', function (ev) { onStep(ev); resetPaid(); updateSummary(); });
     var form = $('#sale-form');
     // a számla gombja type="button": nincs valódi form-beküldés, így a böngésző nem menti el a vevő adatait
@@ -718,7 +750,6 @@
       var b = ev.target.closest('button[data-goto]');
       if (b && !state.sending) jumpTo(Number(b.dataset.goto));
     });
-    $('#seller').addEventListener('input', function (ev) { saveSeller(ev.target.value.trim()); });
     $('#postal-code').addEventListener('input', onPostalInput);
     $('#country').addEventListener('change', onPostalInput);
     var street = $('#street');
@@ -738,7 +769,8 @@
     $('#refresh-products').addEventListener('click', loadProducts);
 
     state.token = loadToken();
-    if (state.token) showApp(); else showLogin();
+    state.seller = loadShift();
+    if (!state.token) showLogin(); else if (state.seller) showApp(); else showSeller();
   }
   init();
 })();
