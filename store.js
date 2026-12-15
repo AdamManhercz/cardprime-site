@@ -84,6 +84,10 @@
         s.textContent = pct + T.save;
         perEl.appendChild(s);
       }
+      // A −20%-os címke csak addig látszik, amíg az élő ár tényleg 20%-kal a rendes ár alatt van.
+      var saleEl = card.querySelector('[data-sale]');
+      var list = parseInt(card.getAttribute('data-list-price'), 10);
+      if (saleEl && list) saleEl.hidden = Math.round((1 - pack.priceCents / list) * 100) !== 20;
       var stockEl = card.querySelector('[data-stock]');
       if (stockEl) {
         stockEl.hidden = !(pack.stock > 0 && pack.stock <= 10);

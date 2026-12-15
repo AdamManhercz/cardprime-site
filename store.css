@@ -23,9 +23,14 @@
            overflow: hidden; /* a felnagyított képek átlátszó széle ne lógjon ki (mobilon vízszintes görgetést okozna) */ }
 .product__name { margin: 0; font: 700 clamp(22px, 2vw, 26px)/1.1 var(--sc-font-display); letter-spacing: -.015em; }
 .product__meta { margin: 0; color: var(--sc-ink-soft); font: 500 14px/1.5 var(--sc-font-text); }
-.product__tag { position: absolute; top: 18px; left: 18px; z-index: 1; padding: 7px 12px; border-radius: 999px;
+.product__tag { position: absolute; top: 18px; right: 18px; z-index: 1; padding: 7px 12px; border-radius: 999px;
                 border: 1px solid rgba(233,196,106,.45); background: rgba(7,7,8,.6);
                 color: var(--gold); font: 600 11px/1 var(--sc-font-text); letter-spacing: .12em; text-transform: uppercase; }
+/* −20% akciós címke (karácsonyi akció, 2026-12-16): a kártya felső szélén lóg, a karácsonyi
+   grafikák címkéje. A store.js elrejti, ha az élő ár már nem akciós (data-list-price). */
+.product__sale { position: absolute; top: 0; left: 14px; z-index: 2; width: clamp(84px, 8vw, 104px); height: auto;
+                 filter: drop-shadow(0 8px 14px rgba(0,0,0,.5)); pointer-events: none; }
+.product__sale[hidden] { display: none; }
 .product__stock { margin: 0; color: var(--sc-ink-soft); font: 500 13px/1.4 var(--sc-font-text); }
 .product__stock[hidden] { display: none; }
 /* a három termék pontosan egy magasságban: a képek átlátszó kerete eltér, ezért
