@@ -685,10 +685,11 @@
   // A pipák állapotából a következő tárolt lépés (fulfillmentStep); null = visszavonás.
   function nextStep(o, step, checked) {
     if (o.carrier === 'gls') return checked ? 'entered' : null;
-    // Átvétel: az „Átvehető” pipa e-mailt küld a vevőnek; az „Átvéve” visszavonása → ready.
+    // Átvétel: az „Átvehető” pipa e-mailt küld a vevőnek; az „Átvéve” visszavonása → ready,
+    // vagy ha a vevő nem kapott e-mailt (közvetlenül lett átvéve), vissza az elejére.
     if (o.carrier === 'store') {
       if (step === 'ready') return checked ? 'ready' : null;
-      return checked ? 'collected' : 'ready';
+      return checked ? 'collected' : (o.pickupEmailStatus ? 'ready' : null);
     }
     if (step === 'printed') return checked ? 'printed' : null;
     return checked ? 'handed_over' : 'printed';
@@ -703,11 +704,13 @@
     } else if (o.carrier === 'store') {
       // Személyes átvétel (2026-11-21): nincs címke, nincs szállító. Az „Átvehető” bepipálása
       // e-mailt küld a vevőnek; elveszett levélnél vedd ki, majd pipáld újra — újraküldi.
+      // Az „Átvéve” az „Átvehető” nélkül is jelölhető (2026-12-16): ilyenkor nem megy e-mail.
       boxes =
         '<p class="muted">Átvétel: King of Hoops, Apáczai Csere János u. 17, 1051 Budapest. ' +
-        'Ha a csomag az üzletben van, pipáld be az „Átvehető” sort — a vevő e-mailt kap.</p>' +
-        checkbox('ready', 'Átvehető — e-mail a vevőnek', f === 'store_ready' || f === 'store_collected', f === 'store_collected') +
-        checkbox('collected', 'Átvéve (a vevő elvitte)', f === 'store_collected', f === 'store_todo') +
+        'Ha a csomag az üzletben van, pipáld be az „Átvehető” sort — a vevő e-mailt kap. ' +
+        'Ha már elvitte, elég az „Átvéve” — ilyenkor nem megy ki e-mail.</p>' +
+        checkbox('ready', 'Átvehető — e-mail a vevőnek', f === 'store_ready' || (f === 'store_collected' && !!o.pickupEmailStatus), f === 'store_collected') +
+        checkbox('collected', 'Átvéve (a vevő elvitte)', f === 'store_collected', false) +
         (o.pickupEmailStatus ? '<p class="muted">Átvételi e-mail: ' + badge(o.pickupEmailStatus) +
           (o.pickupEmailAt ? ' · ' + formatDate(o.pickupEmailAt) : '') + '</p>' : '');
     } else {
