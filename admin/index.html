@@ -224,6 +224,7 @@
       <button type="button" class="subtab" role="tab" data-sub="summary" aria-selected="true">Összesítés</button>
       <button type="button" class="subtab" role="tab" data-sub="daily" aria-selected="false">Napi válaszok</button>
       <button type="button" class="subtab" role="tab" data-sub="quests" aria-selected="false">Questek</button>
+      <button type="button" class="subtab" role="tab" data-sub="weeklyusers" aria-selected="false">Felhasználónként</button>
     </nav>
     <div class="subview" data-sub="summary">
       <div class="kpis" id="weekly-kpis"></div>
@@ -238,6 +239,21 @@
         <select id="weekly-week" aria-label="Hét"></select>
       </div>
       <div id="weekly-quests"></div>
+    </div>
+    <div class="subview" data-sub="weeklyusers" hidden>
+      <p class="muted">Ki mit válaszolt. A törölt fiókok válaszai nincsenek benne.</p>
+      <div class="filters">
+        <input type="search" id="weekly-users-q" placeholder="Felhasználónév keresése" aria-label="Felhasználónév keresése" autocomplete="off">
+        <select id="weekly-users-kind" aria-label="Quest típusa">
+          <option value="survey">Kérdőívek</option>
+          <option value="duel">Párbajok</option>
+          <option value="top3">Top 3</option>
+          <option value="all">Minden quest</option>
+        </select>
+        <select id="weekly-users-week" aria-label="Hét"><option value="all">Minden hét</option></select>
+      </div>
+      <p class="muted" id="weekly-users-meta" role="status"></p>
+      <div id="weekly-users"></div>
     </div>
     <p class="muted">A számok a névtelen összesítőből jönnek, ezért az azóta törölt fiókok válaszait is tartalmazzák. A napi bontás, a teljesítés, a „miért” a választott oldal szerint, a Top 3 helyezései, a szöveges válaszok és a CSV a még meglévő válaszokból készül, így ezek kisebbek lehetnek. A CSV-ben a válaszadó csak egy szezononkénti álnév (R-…): össze lehet kötni egy ember válaszait, de nem derül ki, ki az.</p>
     <p class="muted" id="weekly-meta"></p>
