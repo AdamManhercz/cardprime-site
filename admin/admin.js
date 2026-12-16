@@ -15,8 +15,7 @@
 
   var $ = function (sel) { return document.querySelector(sel); };
   var state = { token: null, challenge: null, order: null, action: null, growth: null, growthLoading: false,
-    weekly: null, weeklyLoading: false,
-    weeklyUsers: null, weeklyUsersLoading: false };
+    weekly: null, weeklyLoading: false };
 
   // ---------- segédek ----------
   function esc(value) {
@@ -84,9 +83,6 @@
     state.token = null;
     state.growth = null;
     state.weekly = null;
-    state.weeklyUsers = null;
-    $('#weekly-users').innerHTML = '';
-    $('#weekly-users-meta').textContent = '';
     try { sessionStorage.removeItem(TOKEN_KEY); } catch (e) { /* nincs teendő */ }
     showLogin();
   }
@@ -443,8 +439,8 @@
     var d = (state.weekly.designs || {})[id] || {};
     return (d.playerName || id) + (d.variant ? ' — ' + d.variant : '');
   }
-  function designHtml(id, designs) {
-    var d = (designs || state.weekly.designs || {})[id] || {};
+  function designHtml(id) {
+    var d = (state.weekly.designs || {})[id] || {};
     return '<span class="wdesign">' + (d.imageUrl ? '<img src="' + esc(d.imageUrl) + '" alt="" loading="lazy">' : '') +
       '<span><b>' + esc(d.playerName || id) + '</b><br><span class="muted">' + esc(d.variant || '') + ' · ' + esc(id) + '</span></span></span>';
   }
@@ -613,136 +609,6 @@
         (item.type === 'scale' ? ' · átlag: ' + (item.average == null ? '—' : formatAvg(item.average)) + ' / 5' : '') + '</p>' +
         '<div class="table-wrap"><table class="table table--tight"><tbody>' + rows + '</tbody></table></div></div>';
     }).join('');
-  }
-
-  // ---------- heti questek felhasználónként (2026-12-16) ----------
-  // Ki mit válaszolt (backend: _weekly_quest_users). Külön hívás, csak az aloldal első
-  // megnyitásakor és Frissítésre; a keresés és a hétszűrő a letöltött adatból dolgozik.
-  function weeklyUsersOpen() {
-    return !document.querySelector('#view-weekly .subview[data-sub="weeklyusers"]').hidden;
-  }
-  function loadWeeklyUsers() {
-    if (state.weeklyUsersLoading) return;
-    state.weeklyUsersLoading = true;
-    var token = state.token;
-    $('#weekly-users').innerHTML = '';
-    $('#weekly-users-meta').textContent = 'Betöltés…';
-    api('weeklyQuestUsers').then(function (data) {
-      if (state.token !== token) return; // közben kijelentkezett
-      state.weeklyUsers = data;
-      var sel = $('#weekly-users-week');
-      var keep = sel.value;
-      var weeks = data.quests.map(function (q) { return q.week; })
-        .filter(function (w, i, all) { return all.indexOf(w) === i; });
-      sel.innerHTML = '<option value="all">Minden hét</option>' + weeks.map(function (w) {
-        return '<option value="' + w + '">' + w + '. hét</option>';
-      }).join('');
-      sel.value = weeks.map(String).indexOf(keep) !== -1 ? keep : 'all';
-      renderWeeklyUsers();
-    }).catch(function (e) {
-      if (state.token !== token) return;
-      $('#weekly-users-meta').textContent = '';
-      $('#weekly-users').innerHTML = '<p class="error">' + esc(e.message) + '</p>';
-    }).then(function () { state.weeklyUsersLoading = false; });
-  }
-  function weeklyUserQuests() {
-    var week = $('#weekly-users-week').value;
-    var kind = $('#weekly-users-kind').value;
-    return state.weeklyUsers.quests.filter(function (q) {
-      return (week === 'all' || String(q.week) === week) && (kind === 'all' || q.kind === kind);
-    });
-  }
-  function renderWeeklyUsers() {
-    var data = state.weeklyUsers;
-    if (!data) return;
-    var quests = weeklyUserQuests();
-    var needle = $('#weekly-users-q').value.trim().toLocaleLowerCase('hu');
-    var shown = 0;
-    if ($('#weekly-users-kind').value === 'survey') { renderWeeklySurveys(quests, needle); return; }
-    var html = data.users.map(function (u, i) {
-      var done = quests.filter(function (q) { return u.answers[q.questId]; });
-      if (!done.length || (needle && u.name.toLocaleLowerCase('hu').indexOf(needle) === -1)) return '';
-      shown++;
-      var last = done.map(function (q) { return u.answers[q.questId].at || ''; }).sort().pop();
-      return '<details class="wuser" data-user="' + i + '"><summary><span class="wuser__name">' + esc(u.name) +
-        (u.publicId ? ' <span class="muted wsmall">' + esc(u.publicId) + '</span>' : '') + '</span><span>' +
-        done.length + ' / ' + quests.length + ' quest</span><span class="muted">' + formatDate(last) +
-        '</span></summary><div class="wuser__body"></div></details>';
-    }).join('');
-    $('#weekly-users').innerHTML = html || '<p class="muted">' + (data.users.length ? 'Nincs találat.' : 'Még senki nem válaszolt.') + '</p>';
-    $('#weekly-users-meta').textContent = formatNum(shown) + ' felhasználó · Frissítve: ' + formatDate(data.generatedAt);
-  }
-  // Kérdőívek (alapnézet): hetente egy táblázat, soronként egy felhasználó, oszloponként egy kérdés.
-  function renderWeeklySurveys(quests, needle) {
-    var data = state.weeklyUsers;
-    var seen = {};
-    var html = quests.map(function (q) {
-      var rows = data.users.map(function (u, i) {
-        var a = u.answers[q.questId];
-        if (!a || (needle && u.name.toLocaleLowerCase('hu').indexOf(needle) === -1)) return '';
-        seen[i] = true;
-        return '<tr><td><b>' + esc(u.name) + '</b>' + (u.publicId ? '<br><span class="muted wsmall">' + esc(u.publicId) + '</span>' : '') +
-          '</td>' + q.questions.map(function (item) {
-            return '<td>' + surveyAnswerHtml(item, a.answers[item.id]) + '</td>';
-          }).join('') + '<td class="muted">' + formatDate(a.at) + '</td></tr>';
-      }).join('');
-      return '<section class="wsurvey"><div class="wquest__kind">Kérdőív · ' + q.week + '. hét</div><h3>' + esc(WEEKLY_TITLES[q.questId] || q.questId) +
-        '</h3>' + (rows ? '<div class="table-wrap"><table class="table"><thead><tr><th>Felhasználó</th>' + q.questions.map(function (item) {
-          var label = WEEKLY_QUESTIONS[item.id] || { prompt: item.id };
-          return '<th>' + esc(label.prompt) + (label.scale ? '<br><span class="wsmall">1 = ' + esc(label.scale[0]) + ', 5 = ' + esc(label.scale[1]) + '</span>' : '') + '</th>';
-        }).join('') + '<th>Beküldve</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
-          : '<p class="muted">' + (needle ? 'Nincs találat.' : 'Még senki nem válaszolt.') + '</p>') + '</section>';
-    }).join('');
-    $('#weekly-users').innerHTML = html || '<p class="muted">Még nincs megnyílt kérdőív.</p>';
-    $('#weekly-users-meta').textContent = formatNum(Object.keys(seen).length) + ' felhasználó · Frissítve: ' + formatDate(data.generatedAt);
-  }
-  function surveyAnswerHtml(item, v) {
-    var label = WEEKLY_QUESTIONS[item.id] || {};
-    if (v == null) return '<span class="muted">—</span>';
-    return '<b>' + (item.type === 'scale' ? esc(v) + ' / 5' : esc((label.options && label.options[Number(v)]) || '#' + v)) + '</b>';
-  }
-  // A válaszok csak a lenyitáskor kerülnek a lapra, így sok felhasználónál is gyors a lista.
-  function fillWeeklyUser(el) {
-    var body = el.querySelector('.wuser__body');
-    if (body.innerHTML) return;
-    var u = state.weeklyUsers.users[Number(el.dataset.user)];
-    body.innerHTML = weeklyUserQuests().map(function (q) {
-      var a = u.answers[q.questId];
-      return '<section class="wuser__quest"><div class="wquest__kind">' + esc(WEEKLY_KINDS[q.kind]) + ' · ' + q.week + '. hét' +
-        (a ? ' · ' + formatDate(a.at) : '') + '</div><h4>' + esc(WEEKLY_TITLES[q.questId] || q.questId) + '</h4>' +
-        (a ? weeklyAnswerHtml(q, a.answers) : '<p class="muted">Nem válaszolt.</p>') + '</section>';
-    }).join('');
-    applyBars(body);
-  }
-  function weeklyAnswerHtml(q, a) {
-    var designs = state.weeklyUsers.designs;
-    var head, rows;
-    if (q.kind === 'duel') {
-      head = '<th>Ezt választotta</th><th>Ezzel szemben</th><th>Miért</th>';
-      rows = q.pairs.map(function (p, i) {
-        var pick = (a.picks || [])[i];
-        if (pick !== 'a' && pick !== 'b') {
-          return '<tr><td class="muted">Nem tudott dönteni</td><td>' + designHtml(p.a, designs) + '<br>' + designHtml(p.b, designs) + '</td><td>—</td></tr>';
-        }
-        var why = ((a.why || [])[i] || []).map(function (r) { return WEEKLY_WHY[r] || r; }).join(', ');
-        return '<tr><td>' + designHtml(p[pick], designs) + '</td><td>' + designHtml(p[pick === 'a' ? 'b' : 'a'], designs) +
-          '</td><td>' + esc(why || '—') + '</td></tr>';
-      });
-    } else if (q.kind === 'top3') {
-      head = '<th>Design</th><th>Helyezés</th>';
-      rows = (a.picks || []).map(function (id, i) {
-        return '<tr><td>' + designHtml(id, designs) + '</td><td>' + (i + 1) + '. hely</td></tr>';
-      });
-    } else {
-      head = '<th>Kérdés</th><th>Válasz</th>';
-      rows = q.questions.map(function (item) {
-        var label = WEEKLY_QUESTIONS[item.id] || { prompt: item.id };
-        var text = surveyAnswerHtml(item, a[item.id]) + (a[item.id] != null && label.scale
-          ? ' <span class="muted">(1 = ' + esc(label.scale[0]) + ', 5 = ' + esc(label.scale[1]) + ')</span>' : '');
-        return '<tr><td>' + esc(label.prompt) + '</td><td>' + text + '</td></tr>';
-      });
-    }
-    return '<div class="table-wrap"><table class="table table--tight"><thead><tr>' + head + '</tr></thead><tbody>' + rows.join('') + '</tbody></table></div>';
   }
 
   // CSV: minden válasz soronként (válaszadó-álnév, quest, mező, érték). UTF-8 BOM-mal, hogy az
@@ -1658,23 +1524,7 @@
     var tr = ev.target.closest('tr[data-id]');
     if (tr && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); openOrder(tr.dataset.id); }
   });
-  $('#weekly-refresh').addEventListener('click', function () {
-    loadWeekly();
-    state.weeklyUsers = null;
-    if (weeklyUsersOpen()) loadWeeklyUsers();
-  });
-  // Az általános alfül-kezelő után fut le; a többi alfüllel szemben ez külön kér adatot.
-  document.querySelector('#view-weekly .subtab[data-sub="weeklyusers"]').addEventListener('click', function () {
-    if (!state.weeklyUsers) loadWeeklyUsers();
-  });
-  $('#weekly-users-q').addEventListener('input', renderWeeklyUsers);
-  $('#weekly-users-week').addEventListener('change', renderWeeklyUsers);
-  $('#weekly-users-kind').addEventListener('change', renderWeeklyUsers);
-  // A toggle esemény nem buborékol, ezért capture.
-  $('#weekly-users').addEventListener('toggle', function (ev) {
-    if (ev.target.open) fillWeeklyUser(ev.target);
-  }, true);
-  $('#weekly-export').addEventListener('click', exportWeeklyCsv);
+  $('#weekly-refresh').addEventListener('click', loadWeekly);  $('#weekly-export').addEventListener('click', exportWeeklyCsv);
   $('#weekly-week').addEventListener('change', renderWeeklyQuests);
   $('#collection-refresh').addEventListener('click', loadCollection);
   $('#card-filters').addEventListener('submit', function (ev) { ev.preventDefault(); loadCards(); });
