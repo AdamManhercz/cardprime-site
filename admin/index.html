@@ -312,7 +312,7 @@
     <div class="table-wrap"><table class="table">
       <thead><tr><th>Mező</th><th>Értékek</th><th>Szolgáltató</th><th>Mit jelent</th></tr></thead>
       <tbody>
-        <tr><td><code>invoiceStatus</code> + <code>invoiceNumber</code></td><td>issued · failed · not_applicable</td><td>Számlázz.hu</td><td>A számla kiállítása fizetéskor. <b>failed</b> = nincs számla, kézzel kell pótolni (élesítés előtt minden teszt rendelés ilyen, mert az Agent kulcs még placeholder).</td></tr>
+        <tr><td><code>invoiceStatus</code> + <code>invoiceNumber</code></td><td>issued · failed · not_applicable</td><td>Számlázz.hu</td><td>A számla kiállítása fizetéskor. <b>failed</b> = nincs számla (pl. a Számlázz.hu nem válaszolt). A rendelésen a <b>„Számla küldése”</b> gomb újra kiállítja, és a Számlázz.hu e-mailben elküldi a vevőnek; előtte nézd meg a Számlázz.hu-ban, hogy nem készült-e mégis. Hiba esetén az oka a gomb alatt látszik. Egy 2 percnél régebben <b>pending</b> számlánál is nyomható.</td></tr>
         <tr><td><code>stornoInvoiceStatus</code> + <code>stornoInvoiceNumber</code></td><td>issued · failed · not_applicable</td><td>Számlázz.hu</td><td>Sztornó számla visszatérítéskor. <b>failed</b> → „Sztornó számla újra” gomb. <b>not_applicable</b> = nem volt mit sztornózni.</td></tr>
         <tr><td><code>stripePaymentIntentId</code> / <code>stripeRefundId</code></td><td>pi_… / re_…</td><td>Stripe</td><td>A fizetés és a visszatérítés azonosítója a Stripe Dashboardban.</td></tr>
         <tr><td><code>foxpostLabelStatus</code> + <code>foxpostTrackingNumber</code></td><td>created · failed</td><td>Foxpost</td><td>Címke létrehozása fizetéskor. Aukciós rendelésnél nincs.</td></tr>
