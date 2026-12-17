@@ -845,6 +845,25 @@
       $('#pult-kpis').innerHTML = '<p class="error">' + esc(e.message) + '</p>';
     }).then(function () { busy(btn, false); });
   }
+  // Eladott dobozok és külön tasakok a tételek packCount-jából (1 = tasak, 4 = doboz,
+  // 8 = dupla doboz, ami 2 doboz — ugyanaz a szabály, mint az admin_handler _composition-ben).
+  var BOX_PACK_COUNT = 4;
+  function pultTotals(sales) {
+    var t = { boxes: 0, inDouble: 0, boxCents: 0, packs: 0, packCents: 0 };
+    sales.forEach(function (s) {
+      (s.items || []).forEach(function (i) {
+        var qty = Number(i.quantity || 0);
+        var packCount = Math.max(1, Number(i.packCount || 1));
+        var cents = qty * Number(i.priceCentsAtPurchase || 0);
+        if (packCount === 1) { t.packs += qty; t.packCents += cents; return; }
+        var perUnit = Math.max(1, Math.floor(packCount / BOX_PACK_COUNT));
+        t.boxes += qty * perUnit;
+        if (perUnit > 1) t.inDouble += qty * perUnit;
+        t.boxCents += cents;
+      });
+    });
+    return t;
+  }
   function renderPult() {
     var day = $('#pult-day').value;
     var sales = (state.pult || []).filter(function (s) { return day === 'all' || dayKey(s.createdAt) === day; });
@@ -862,6 +881,16 @@
       return '<div class="kpi' + k[3] + '"><div class="kpi__label">' + esc(k[0]) + '</div>' +
         '<div class="kpi__value">' + esc(k[1]) + '</div><div class="kpi__hint">' + esc(k[2]) + '</div></div>';
     }).join('');
+
+    // dobozok és tasakok külön (csak fizetett)
+    var t = pultTotals(paid);
+    $('#pult-products').innerHTML = paid.length
+      ? '<thead><tr><th>Termék</th><th class="num">Eladva</th><th class="num">Bevétel</th></tr></thead><tbody>' +
+        '<tr><td>Doboz' + (t.inDouble ? '<br><span class="muted">ebből ' + formatNum(t.inDouble) + ' db dupla dobozban</span>' : '') +
+        '</td><td class="num"><b>' + formatNum(t.boxes) + ' db</b></td><td class="num">' + formatHuf(t.boxCents) + '</td></tr>' +
+        '<tr><td>Tasak<br><span class="muted">külön eladva, a dobozokban lévők nélkül</span></td><td class="num"><b>' +
+        formatNum(t.packs) + ' db</b></td><td class="num">' + formatHuf(t.packCents) + '</td></tr></tbody>'
+      : '<tbody><tr><td class="muted">Nincs fizetett pultos eladás.</td></tr></tbody>';
 
     // eladónként (csak fizetett)
     var bySeller = {};
