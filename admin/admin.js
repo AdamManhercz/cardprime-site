@@ -1415,10 +1415,77 @@
         ['GLS (export, kézi)', badge(o.glsLabelStatus) + ' ' + esc(o.glsParcelId || ''), true],
         ['Szállító lemondás', badge(o.carrierCancelStatus), true],
         ['Visszaigazoló e-mail', badge(o.confirmationEmailStatus), true]
-      ]) + '</div>' +
+      ]) + renderInvoiceRetry(o) + '</div>' +
       (log ? '<div class="section"><h3>Admin napló</h3><ul class="log">' + log + '</ul></div>' : '');
 
     renderActions(o);
+  }
+
+  // ---------- „Számla küldése” (2026-12-17) ----------
+  // Ha a fizetéskori számlázás nem sikerült (pl. a Számlázz.hu 503-at adott), ez újra
+  // kiállítja a számlát, és a Számlázz.hu e-mailben elküldi a vevőnek. Csak akkor
+  // nyomható, ha a backend (admin_handler._retry_order_invoice) is engedné: fizetett
+  // rendelés, nincs számlaszám, és a számla „failed”, vagy 2 percnél régebben „pending” /
+  // üres (a kiállító függvény közben leállt).
+  var INVOICE_STALE_MS = 2 * 60 * 1000;
+  function invoiceRetryState(o) {
+    if (o.status !== 'paid') return { ok: false, why: 'Csak fizetett rendelésnél.' };
+    if (o.invoiceNumber || o.invoiceStatus === 'issued') return { ok: false, why: 'A számla már ki van állítva.' };
+    if (o.invoiceStatus === 'failed') return { ok: true };
+    var age = Date.now() - new Date(o.updatedAt).getTime();
+    if ((!o.invoiceStatus || o.invoiceStatus === 'pending') && age > INVOICE_STALE_MS) return { ok: true };
+    return { ok: false, why: 'A számla kiállítása még folyamatban lehet — nézd meg 2 perc múlva újra.' };
+  }
+
+  function renderInvoiceRetry(o) {
+    var s = invoiceRetryState(o);
+    // A legutóbbi kézi próbálkozás hibája (a backend menti el); siker után eltűnik.
+    var err = s.ok && o.invoiceError ? 'Legutóbbi hiba: ' + o.invoiceError : '';
+    return '<div class="invoice-retry">' +
+      '<button type="button" class="btn btn--ghost" id="invoice-retry" aria-describedby="invoice-retry-error invoice-retry-hint"' +
+      (s.ok ? '' : ' disabled') + '>Számla küldése</button>' +
+      '<p class="error" id="invoice-retry-error" role="status" aria-live="polite">' + esc(err) + '</p>' +
+      '<p class="muted" id="invoice-retry-hint">' + esc(s.ok
+        ? 'Újra kiállítja a számlát a Számlázz.hu-ban, és e-mailben elküldi a vevőnek.'
+        : s.why) + '</p>' +
+      '</div>';
+  }
+
+  function onInvoiceRetry() {
+    var o = state.order;
+    if (!invoiceRetryState(o).ok) return;
+    if (!window.confirm('Számla küldése: ' + (o.orderNumber || o.orderId) +
+        '\n\nElőbb nézd meg a Számlázz.hu-ban, hogy ehhez a rendeléshez nem készült-e mégis számla ' +
+        '(egy hiba vagy időtúllépés mögött is lehet kiállított számla) — különben a vevő kettőt kap.' +
+        '\n\nKiállítod és elküldöd a vevőnek?')) return;
+    var operator = '';
+    try { operator = localStorage.getItem(OPERATOR_KEY) || ''; } catch (e) { /* nincs tároló */ }
+    if (!operator) {
+      operator = (window.prompt('Operátor neve (a naplóba kerül):') || '').trim();
+      if (!operator) return;
+      try { localStorage.setItem(OPERATOR_KEY, operator); } catch (e) { /* csak most */ }
+    }
+    var btn = $('#invoice-retry');
+    busy(btn, true);
+    btn.textContent = 'Küldés…';
+    $('#invoice-retry-error').textContent = '';
+    api('retryOrderInvoice', { orderId: o.orderId, operator: operator }).then(function (data) {
+      renderOrder(data.order);
+      toast('Számla kiállítva: ' + data.order.invoiceNumber + ' — a Számlázz.hu elküldi a vevőnek');
+      if (!$('#view-orders').hidden) loadOrders();
+    }).catch(function (e) {
+      var msg = 'Nem sikerült: ' + e.message;
+      // A szerver oldali állapot változhatott — friss adat, utána a hiba a gomb alatt.
+      api('getOrder', { orderId: o.orderId }).then(function (d) { renderOrder(d.order); })
+        .catch(function () { /* a régi nézet marad */ })
+        .then(function () {
+          // Ha a friss betöltés sem ment, a régi (még foglalt) gomb marad: visszaállítjuk.
+          var b = $('#invoice-retry');
+          if (b && b.getAttribute('aria-busy') === 'true') { busy(b, false); b.textContent = 'Számla küldése'; }
+          var el = $('#invoice-retry-error');
+          if (el) el.textContent = msg;
+        });
+    });
   }
 
   var ACTIONS = {
@@ -1582,6 +1649,7 @@
   $('#order-close').addEventListener('click', function () { $('#order-dialog').close(); });
   $('#order-body').addEventListener('change', onFulfillmentChange);
   $('#order-body').addEventListener('click', function (ev) {
+    if (ev.target.closest('#invoice-retry')) { onInvoiceRetry(); return; }
     var b = ev.target.closest('button[data-copy]');
     if (!b) return;
     copyText(b.dataset.copy).then(function () {

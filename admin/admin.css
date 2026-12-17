@@ -144,6 +144,8 @@ textarea { resize: vertical; }
 .wcheck--warn { color: var(--gold); }
 .wcheck--ok { color: var(--ok); }
 .ecsomag-tools { margin: 14px 0; }
+.invoice-retry { margin-top: 12px; }
+.invoice-retry .muted { margin: 4px 0 0; font-size: .9em; }
 .copy-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .copy-val { font-variant-numeric: tabular-nums; }
 .copy-btn:not(.btn) { flex: none; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--sc-surface-2);
