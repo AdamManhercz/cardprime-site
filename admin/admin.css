@@ -103,6 +103,18 @@ textarea { resize: vertical; }
 .filters .date-field { display: flex; align-items: center; gap: 6px; margin: 0; color: var(--sc-ink-soft); font-size: 14px; white-space: nowrap; }
 .filters .date-field input { min-width: 0; }
 #order-days { margin: -4px 0 12px; }
+/* Többválasztós szűrő (2026-12-19): <details> lenyíló, benne jelölőnégyzetek. */
+.multi { position: relative; }
+.multi summary { list-style: none; cursor: pointer; min-width: 180px; padding: 10px 32px 10px 12px; border: 1px solid var(--line);
+  border-radius: 10px; background: var(--sc-canvas); color: var(--sc-ink); font-size: 15px; line-height: 1.4; white-space: nowrap; position: relative; }
+.multi summary::-webkit-details-marker { display: none; }
+.multi summary::after { content: "▾"; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--sc-ink-soft); }
+.multi summary:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 2px; }
+.multi--active summary { border-color: rgba(167,139,250,.7); }
+.multi__panel { position: absolute; z-index: 20; top: calc(100% + 4px); left: 0; min-width: 100%; padding: 8px 12px;
+  background: var(--sc-surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+.multi__panel label.check { margin: 0; padding: 6px 0; white-space: nowrap; font-size: 14px; cursor: pointer; }
+.filters .multi__panel input[type="checkbox"] { min-width: 0; width: 18px; flex: none; }
 .table tfoot th { color: var(--sc-ink); font-weight: 600; border-top: 1px solid var(--line); border-bottom: 0; }
 .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); }
 .table { width: 100%; border-collapse: collapse; font-size: 14px; }
@@ -199,5 +211,7 @@ textarea { resize: vertical; }
   .kv { grid-template-columns: 1fr; }
   .kv dt { margin-top: 8px; }
   .filters select, .filters input { min-width: 0; flex: 1 1 140px; }
+  .filters .multi { flex: 1 1 140px; }
+  .multi summary { min-width: 0; }
   .wpair__sides { grid-template-columns: 1fr; }
 }

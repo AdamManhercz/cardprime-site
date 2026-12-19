@@ -784,13 +784,28 @@
     loadOrders();
   }
 
+  // Többválasztós szűrők (2026-12-19): a bejelölt értékek listája; üres lista = nincs szűrés.
+  function checkedValues(name) {
+    var boxes = document.querySelectorAll('#order-filters input[type="checkbox"][name="' + name + '"]:checked');
+    return Array.prototype.map.call(boxes, function (b) { return b.value; });
+  }
+  // A lenyíló fejléce mutatja, mi van bejelölve: semmi = „Minden …”, egy = a neve, több = „N kiválasztva”.
+  function updateMultiLabel(details) {
+    var checked = details.querySelectorAll('input:checked');
+    var summary = details.querySelector('summary');
+    if (!checked.length) summary.textContent = details.dataset.all;
+    else if (checked.length === 1) summary.textContent = checked[0].parentNode.textContent.trim();
+    else summary.textContent = checked.length + ' kiválasztva';
+    details.classList.toggle('multi--active', checked.length > 0);
+  }
+
   function loadOrders() {
     var f = $('#order-filters');
     $('#orders-table').innerHTML = '<tbody><tr><td class="muted">Betöltés…</td></tr></tbody>';
     var range = dateRange(f.from.value, f.to.value);
     api('listOrders', {
-      status: f.status.value, content: f.content.value, carrier: f.carrier.value,
-      fulfillment: f.fulfillment.value, q: f.q.value, dateFrom: range.from, dateTo: range.to
+      status: checkedValues('status'), content: checkedValues('content'), carrier: checkedValues('carrier'),
+      fulfillment: checkedValues('fulfillment'), q: f.q.value, dateFrom: range.from, dateTo: range.to
     }).then(function (data) {
       var rows = data.orders.map(function (o) {
         return '<tr tabindex="0" data-id="' + esc(o.orderId) + '">' +
@@ -1644,7 +1659,21 @@
   $('#weekly-week').addEventListener('change', renderWeeklyQuests);
   $('#collection-refresh').addEventListener('click', loadCollection);
   $('#card-filters').addEventListener('submit', function (ev) { ev.preventDefault(); loadCards(); });
-  $('#order-filters').addEventListener('submit', function (ev) { ev.preventDefault(); loadOrders(); });
+  $('#order-filters').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    Array.prototype.forEach.call(document.querySelectorAll('#order-filters details.multi'), function (d) { d.open = false; });
+    loadOrders();
+  });
+  $('#order-filters').addEventListener('change', function (ev) {
+    var details = ev.target.closest && ev.target.closest('details.multi');
+    if (details) updateMultiLabel(details);
+  });
+  // Egyszerre csak egy lenyíló legyen nyitva, és kívülre kattintva bezárul.
+  document.addEventListener('click', function (ev) {
+    Array.prototype.forEach.call(document.querySelectorAll('#order-filters details.multi[open]'), function (d) {
+      if (!d.contains(ev.target)) d.open = false;
+    });
+  });
   $('#order-days').addEventListener('click', function (ev) {
     var b = ev.target.closest('button[data-days]');
     if (!b) return;
