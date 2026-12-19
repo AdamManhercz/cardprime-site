@@ -363,11 +363,12 @@
       return '<tr><td>' + esc(d.day) + '</td><td class="num">' + formatNum(d.activeUsers) + '</td><td class="num">' + formatNum(d.newUsers) +
         '</td><td class="num">' + formatNum(d.scanAttempts) + '</td><td class="num">' + formatNum(d.scansAuthenticated) +
         '</td><td class="num">' + formatNum(d.claims) + '</td><td class="num">' + formatNum(d.bidsAccepted) +
-        '</td><td class="num">' + formatNum(d.ordersPaid) + '</td><td class="num">' + formatHuf(d.revenueCents) + '</td></tr>';
+        '</td><td class="num">' + formatNum(d.ordersPaid) + '</td><td class="num">' + formatNum(d.boxesSold) +
+        '</td><td class="num">' + formatNum(d.packsSold) + '</td><td class="num">' + formatHuf(d.revenueCents) + '</td></tr>';
     }).join('');
     $('#growth-table').innerHTML = '<thead><tr><th>Nap (UTC)</th><th class="num">Aktív</th><th class="num">Új felhasználó</th><th class="num">Beolvasás</th>' +
       '<th class="num">Sikeres</th><th class="num">Gyűjteménybe</th><th class="num">Licit</th>' +
-      '<th class="num">Fizetett rendelés</th><th class="num">Bevétel</th></tr></thead><tbody>' + rows + '</tbody>';
+      '<th class="num">Fizetett rendelés</th><th class="num">Doboz</th><th class="num">Tasak</th><th class="num">Bevétel</th></tr></thead><tbody>' + rows + '</tbody>';
   }
 
   // ---------- heti questek (2026-11-09) ----------
@@ -809,9 +810,25 @@
       $('#orders-meta').textContent = data.orders.length + ' / ' + data.total + ' rendelés' +
         (data.paidCount != null ? ' · ebből fizetett: ' + formatNum(data.paidCount) + ' db, ' + formatHuf(data.paidCents) + ' (szállítás nélkül)' +
           ', ' + formatNum(data.paidBoxes) + ' doboz' : '');
+      renderOrderTotals(data.contentTotals);
     }).catch(function (e) {
+      $('#orders-kpis').innerHTML = '';
       $('#orders-table').innerHTML = '<tbody><tr><td class="error">' + esc(e.message) + '</td></tr></tbody>';
     });
+  }
+
+  // A szűrt rendelések doboz/tasak összesítése (2026-12-19): a teljes szűrt halmazból, nem
+  // csak a megjelenített oldalból. Státuszszűrő nélkül a fizetettekből, státuszszűrővel
+  // az adott státuszú rendelésekből számol (backend: _list_orders contentTotals).
+  function renderOrderTotals(t) {
+    if (!t) { $('#orders-kpis').innerHTML = ''; return; }
+    var basis = t.basis === 'paid' ? 'fizetett' : t.basis;
+    $('#orders-kpis').innerHTML = [
+      ['Doboz', formatNum(t.boxes), basis + ' rendelésekben · dupla doboz = 2 doboz', true],
+      ['Önálló tasak', formatNum(t.loosePacks), 'dobozon kívül vett tasak'],
+      ['Tasak összesen', formatNum(t.packs), 'a dobozok tasakjaival együtt', true],
+      ['Rendelés', formatNum(t.orders), basis + ' · ' + formatHuf(t.revenueCents) + ' szállítás nélkül']
+    ].map(kpiHtml).join('');
   }
 
   // ---------- pultos eladások ----------
