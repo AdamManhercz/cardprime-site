@@ -82,40 +82,51 @@
     <div class="head">
       <h2>Rendelések</h2>
       <form class="filters" id="order-filters">
-        <select name="status" aria-label="Státusz szűrő">
-          <option value="">Minden státusz</option>
-          <option value="pending_payment">pending_payment</option>
-          <option value="paid">paid</option>
-          <option value="reversing">reversing</option>
-          <option value="refunded">refunded</option>
-          <option value="cancelled">cancelled</option>
-          <option value="expired">expired</option>
-        </select>
-        <select name="content" aria-label="Tartalom szűrő">
-          <option value="">Minden tartalom</option>
-          <option value="boxOnly">Csak doboz</option>
-          <option value="looseOnly">Csak önálló tasak</option>
-          <option value="mixed">Vegyes</option>
-        </select>
-        <select name="carrier" aria-label="Szállító szűrő">
-          <option value="">Minden szállító</option>
-          <option value="foxpost">Foxpost</option>
-          <option value="gls">GLS (export, kézi)</option>
-          <option value="store">Személyes átvétel (King of Hoops)</option>
-          <option value="none">Nincs (aukció)</option>
-        </select>
-        <select name="fulfillment" aria-label="Feladási állapot szűrő">
-          <option value="">Minden feladási állapot</option>
-          <option value="label_ready">Foxpost: nyomtatásra vár</option>
-          <option value="printed">Foxpost: kinyomtatva</option>
-          <option value="handed_over">Foxpost: feladva</option>
-          <option value="label_failed">Foxpost: címke hiba</option>
-          <option value="gls_todo">GLS: GLS-be felvinni</option>
-          <option value="gls_entered">GLS: felvive</option>
-          <option value="store_todo">Átvétel: átadni az üzletnek</option>
-          <option value="store_ready">Átvétel: átvehető</option>
-          <option value="store_collected">Átvétel: átvéve</option>
-        </select>
+        <!-- Többválasztós szűrők (2026-12-19): egy szűrőn belül VAGY, a szűrők között ÉS;
+             semmi bejelölve = minden. -->
+        <details class="multi" data-name="status" data-all="Minden státusz">
+          <summary aria-label="Státusz szűrő">Minden státusz</summary>
+          <div class="multi__panel">
+            <label class="check"><input type="checkbox" name="status" value="pending_payment"> pending_payment</label>
+            <label class="check"><input type="checkbox" name="status" value="paid"> paid</label>
+            <label class="check"><input type="checkbox" name="status" value="reversing"> reversing</label>
+            <label class="check"><input type="checkbox" name="status" value="refunded"> refunded</label>
+            <label class="check"><input type="checkbox" name="status" value="cancelled"> cancelled</label>
+            <label class="check"><input type="checkbox" name="status" value="expired"> expired</label>
+          </div>
+        </details>
+        <details class="multi" data-name="content" data-all="Minden tartalom">
+          <summary aria-label="Tartalom szűrő">Minden tartalom</summary>
+          <div class="multi__panel">
+            <label class="check"><input type="checkbox" name="content" value="boxOnly"> Csak doboz</label>
+            <label class="check"><input type="checkbox" name="content" value="looseOnly"> Csak önálló tasak</label>
+            <label class="check"><input type="checkbox" name="content" value="mixed"> Vegyes</label>
+          </div>
+        </details>
+        <details class="multi" data-name="carrier" data-all="Minden szállítási mód">
+          <summary aria-label="Szállítási mód szűrő">Minden szállítási mód</summary>
+          <div class="multi__panel">
+            <label class="check"><input type="checkbox" name="carrier" value="foxpost"> Foxpost</label>
+            <label class="check"><input type="checkbox" name="carrier" value="gls"> GLS</label>
+            <label class="check"><input type="checkbox" name="carrier" value="store"> Személyes átvétel (King of Hoops)</label>
+            <label class="check"><input type="checkbox" name="carrier" value="pos"> Pult (helyszíni eladás)</label>
+            <label class="check"><input type="checkbox" name="carrier" value="none"> Nincs (régi aukció)</label>
+          </div>
+        </details>
+        <details class="multi" data-name="fulfillment" data-all="Minden feladási állapot">
+          <summary aria-label="Feladási állapot szűrő">Minden feladási állapot</summary>
+          <div class="multi__panel">
+            <label class="check"><input type="checkbox" name="fulfillment" value="label_ready"> Foxpost: nyomtatásra vár</label>
+            <label class="check"><input type="checkbox" name="fulfillment" value="printed"> Foxpost: kinyomtatva</label>
+            <label class="check"><input type="checkbox" name="fulfillment" value="handed_over"> Foxpost: feladva</label>
+            <label class="check"><input type="checkbox" name="fulfillment" value="label_failed"> Foxpost: címke hiba</label>
+            <label class="check"><input type="checkbox" name="fulfillment" value="gls_todo"> GLS: GLS-be felvinni</label>
+            <label class="check"><input type="checkbox" name="fulfillment" value="gls_entered"> GLS: felvive</label>
+            <label class="check"><input type="checkbox" name="fulfillment" value="store_todo"> Átvétel: átadni az üzletnek</label>
+            <label class="check"><input type="checkbox" name="fulfillment" value="store_ready"> Átvétel: átvehető</label>
+            <label class="check"><input type="checkbox" name="fulfillment" value="store_collected"> Átvétel: átvéve</label>
+          </div>
+        </details>
         <input name="q" type="search" placeholder="Rendelésszám, e-mail, név" aria-label="Keresés">
         <label class="date-field">Ettől<input name="from" type="date" aria-label="Dátum ettől"></label>
         <label class="date-field">Eddig<input name="to" type="date" aria-label="Dátum eddig (a nap végéig)"></label>
