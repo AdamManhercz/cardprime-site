@@ -1071,6 +1071,8 @@
       $('#scan-users-table').innerHTML = '<tbody><tr><td class="error">' + esc(e.message) + '</td></tr></tbody>';
     });
 
+    loadScanDays();
+
     $('#leaderboard-table').innerHTML = '<tbody><tr><td class="muted">Betöltés…</td></tr></tbody>';
     api('leaderboard', { limit: 100 }).then(function (data) {
       var rows = data.entries.map(function (e) {
@@ -1084,6 +1086,81 @@
     });
 
     loadCards();
+  }
+
+  // Napi beolvasók (scanUserStats dateFrom/dateTo/groupBy, 2026-12-21): ki és mennyit olvasott
+  // be egy adott napon / időszakban, naponként vagy összesítve. Budapesti napok, mint a
+  // rendeléseknél. A keresés és az „új tagok” szűrő a már letöltött sorokon fut.
+  var scanDayData = null;
+  function loadScanDays() {
+    var f = $('#scan-day-filters');
+    if (!scanDayData && !f.from.value && !f.to.value) { f.from.value = todayValue(); f.to.value = todayValue(); }
+    var range = dateRange(f.from.value, f.to.value);
+    var groupBy = f.groupBy.value;
+    $('#scan-day-kpis').innerHTML = '';
+    $('#scan-day-table').innerHTML = '<tbody><tr><td class="muted">Betöltés…</td></tr></tbody>';
+    api('scanUserStats', { dateFrom: range.from, dateTo: range.to, groupBy: groupBy }).then(function (data) {
+      scanDayData = { rows: data.users || [], groupBy: data.groupBy || groupBy, range: range };
+      renderScanDays();
+    }).catch(function (e) {
+      scanDayData = null;
+      $('#scan-day-table').innerHTML = '<tbody><tr><td class="error">' + esc(e.message) + '</td></tr></tbody>';
+    });
+  }
+  function scanDayIsNew(u, d) {
+    if (!u.joinedAt) return false;
+    if (d.groupBy === 'day') return !!u.day && u.joinedDay === u.day;
+    var joined = new Date(u.joinedAt).getTime();
+    if (isNaN(joined)) return false;
+    var from = d.range.from ? new Date(d.range.from).getTime() : Date.now() - 7 * 24 * 3600 * 1000;
+    var to = d.range.to ? new Date(d.range.to).getTime() : Infinity;
+    return joined >= from && joined < to;
+  }
+  function renderScanDays() {
+    var d = scanDayData;
+    if (!d) return;
+    var f = $('#scan-day-filters');
+    var q = f.q.value.trim().toLowerCase();
+    var byDay = d.groupBy === 'day';
+    var dash = '<span class="muted">—</span>';
+    var rows = d.rows.filter(function (u) {
+      u.isNew = scanDayIsNew(u, d);
+      if (f.newOnly.checked && !u.isNew) return false;
+      if (!q) return true;
+      return [u.username, u.fullName, u.email].some(function (v) { return v && v.toLowerCase().indexOf(q) !== -1; });
+    });
+
+    var people = {}, newPeople = {}, days = {}, attempts = 0, ok = 0, failed = 0;
+    rows.forEach(function (u) {
+      var who = u.email || u.username || u.fullName || '?';
+      people[who] = true;
+      if (u.isNew) newPeople[who] = true;
+      if (u.day) days[u.day] = true;
+      attempts += u.attempts; ok += u.authenticated; failed += u.failed;
+    });
+    var kpis = [
+      ['Beolvasók', formatNum(Object.keys(people).length), 'különböző felhasználó a szűrt sorokban', true],
+      ['Ebből új tag', formatNum(Object.keys(newPeople).length), byDay ? 'a beolvasás napján regisztrált' : 'az időszakban regisztrált'],
+      ['Kísérlet', formatNum(attempts), 'sikeres + sikertelen'],
+      ['Sikeres', formatNum(ok), attempts ? Math.round(ok / attempts * 100) + '% a kísérletekből' : '—'],
+      ['Sikertelen', formatNum(failed), 'ismeretlen kód + SDK hiba']
+    ];
+    if (byDay) kpis.push(['Napok', formatNum(Object.keys(days).length), 'amelyiken volt beolvasás']);
+    $('#scan-day-kpis').innerHTML = kpis.map(kpiHtml).join('');
+
+    var html = rows.map(function (u) {
+      return '<tr>' + (byDay ? '<td>' + esc(u.day || '—') + '</td>' : '') +
+        '<td>' + (u.username ? esc(u.username) : dash) + (u.isNew ? ' <span class="badge">új</span>' : '') +
+        '</td><td>' + (u.fullName ? esc(u.fullName) : dash) + '</td><td>' + (u.email ? esc(u.email) : dash) +
+        '</td><td>' + formatDate(u.joinedAt) +
+        '</td><td class="num">' + formatNum(u.attempts) + '</td><td class="num">' + formatNum(u.authenticated) +
+        '</td><td class="num">' + formatNum(u.failed) + '</td><td>' + formatDate(u.firstAt) + '</td><td>' + formatDate(u.lastAt) + '</td></tr>';
+    }).join('');
+    var cols = byDay ? 10 : 9;
+    $('#scan-day-table').innerHTML = '<thead><tr>' + (byDay ? '<th>Nap</th>' : '') +
+      '<th>Felhasználónév</th><th>Teljes név</th><th>E-mail</th><th>Regisztrált</th><th class="num">Beolvasás</th>' +
+      '<th class="num">Sikeres</th><th class="num">Sikertelen</th><th>Első</th><th>Utolsó</th></tr></thead><tbody>' +
+      (html || '<tr><td colspan="' + cols + '" class="muted">Nincs beolvasás a szűrésre.</td></tr>') + '</tbody>';
   }
 
   function loadCards() {
@@ -1659,6 +1736,25 @@
   $('#weekly-week').addEventListener('change', renderWeeklyQuests);
   $('#collection-refresh').addEventListener('click', loadCollection);
   $('#card-filters').addEventListener('submit', function (ev) { ev.preventDefault(); loadCards(); });
+  $('#scan-day-filters').addEventListener('submit', function (ev) { ev.preventDefault(); loadScanDays(); });
+  $('#scan-day-filters').newOnly.addEventListener('change', renderScanDays);
+  $('#scan-day-filters').q.addEventListener('input', renderScanDays);
+  $('#scan-day-filters').groupBy.addEventListener('change', loadScanDays);
+  $('#scan-day-quick').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button[data-days]');
+    if (!b) return;
+    var f = $('#scan-day-filters');
+    if (b.dataset.days === 'clear') {
+      f.from.value = ''; f.to.value = '';
+    } else {
+      var d = new Date();
+      d.setDate(d.getDate() - Number(b.dataset.days));
+      var day = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      f.from.value = day;
+      f.to.value = b.dataset.days === '6' ? todayValue() : day;
+    }
+    loadScanDays();
+  });
   $('#order-filters').addEventListener('submit', function (ev) {
     ev.preventDefault();
     Array.prototype.forEach.call(document.querySelectorAll('#order-filters details.multi'), function (d) { d.open = false; });

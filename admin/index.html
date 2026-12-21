@@ -153,6 +153,7 @@
     <nav class="subtabs" role="tablist" aria-label="Gyűjtemény aloldalai">
       <button type="button" class="subtab" role="tab" data-sub="scans" aria-selected="true">Beolvasások</button>
       <button type="button" class="subtab" role="tab" data-sub="scanusers" aria-selected="false">Felhasználónként</button>
+      <button type="button" class="subtab" role="tab" data-sub="scandays" aria-selected="false">Napi beolvasók</button>
       <button type="button" class="subtab" role="tab" data-sub="cards" aria-selected="false">Kártyák és dizájnok</button>
       <button type="button" class="subtab" role="tab" data-sub="leaderboard" aria-selected="false">Ranglista</button>
       <button type="button" class="subtab" role="tab" data-sub="cardlist" aria-selected="false">Kártyalista</button>
@@ -165,6 +166,28 @@
     <div class="subview" data-sub="scanusers" hidden>
       <p class="muted">Csak akinek már volt beolvasása. Sikertelen = ismeretlen kód + SDK hiba. A törölt fiókok beolvasásai nincsenek benne.</p>
       <div class="table-wrap"><table class="table" id="scan-users-table"></table></div>
+    </div>
+    <div class="subview" data-sub="scandays" hidden>
+      <form class="filters" id="scan-day-filters">
+        <label class="date-field">Ettől<input name="from" type="date" aria-label="Dátum ettől"></label>
+        <label class="date-field">Eddig<input name="to" type="date" aria-label="Dátum eddig (a nap végéig)"></label>
+        <select name="groupBy" aria-label="Bontás">
+          <option value="day">Naponként</option>
+          <option value="user">Összesítve az időszakra</option>
+        </select>
+        <input name="q" type="search" placeholder="Felhasználónév, név, e-mail" aria-label="Keresés">
+        <label class="check"><input type="checkbox" name="newOnly"> Csak új tagok</label>
+        <button class="btn" type="submit">Szűrés</button>
+      </form>
+      <div class="filters" id="scan-day-quick" aria-label="Gyors dátumszűrő">
+        <button type="button" class="btn btn--ghost" data-days="0">Ma</button>
+        <button type="button" class="btn btn--ghost" data-days="1">Tegnap</button>
+        <button type="button" class="btn btn--ghost" data-days="6">Utolsó 7 nap</button>
+        <button type="button" class="btn btn--ghost" data-days="clear">Minden dátum</button>
+      </div>
+      <p class="muted">Napok budapesti idő szerint. Új tag = naponkénti bontásban aznap regisztrált, összesítve az időszakon belül (dátum nélkül: az utolsó 7 napban). Sikertelen = ismeretlen kód + SDK hiba. A törölt fiókok beolvasásai nincsenek benne.</p>
+      <div class="kpis" id="scan-day-kpis" aria-live="polite"></div>
+      <div class="table-wrap"><table class="table" id="scan-day-table"></table></div>
     </div>
     <div class="subview" data-sub="cards" hidden>
       <div class="kpis" id="collection-kpis"></div>
