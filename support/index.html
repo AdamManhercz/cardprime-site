@@ -153,9 +153,10 @@ dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
             <summary>Hol tároljátok az adataimat?</summary>
             <p>A fiókod és a gyűjteményed adatait az AWS EU-ban lévő infrastruktúráján (a stockholmi régióban) tároljuk. A kártyás fizetéseket a Stripe kezeli, a kártyaszámaidat mi soha nem látjuk. Hogy pontosan mit tárolunk, miért, és ki kezeli, azt az <a href="../privacy/">Adatkezelési tájékoztató</a> sorolja fel.</p>
           </details>
-          <details>
+          <details id="fiok-torles">
             <summary>Hogyan törölhetem a fiókomat és az adataimat?</summary>
             <p>Nyisd meg az appot, és válaszd a Beállítások &rarr; Fiók törlése menüpontot. Ez véglegesen törli a fiókodat, a gyűjteményedet és a pontjaidat, és nem vonható vissza. Az általad beolvasott nyomtatott kártyákat ezután senki más nem adhatja hozzá a gyűjteményéhez. A rendelési és számlázási adatokat a jogszabályok előírása szerint nyolc évig megőrizzük, a beolvasási és licitelőzményeket pedig a neved nélkül tároljuk. Ha Apple-fiókkal jelentkeztél be, az app azt is kéri, hogy erősítsd meg a lépést az Apple ablakában, így a CardPrime leválik az Apple ID-dról.</p>
+            <p>App nélkül is kérheted: ha már nincs meg az app, vagy nem tudsz belépni, írj az <a href="mailto:info@cardprime.io?subject=Fi%C3%B3k%20t%C3%B6rl%C3%A9se">info@cardprime.io</a> címre arról az e-mail-címről, amellyel regisztráltál, és kérd a fiókod törlését. Egy hónapon belül töröljük ugyanazokat az adatokat, mint az appban, és e-mailben visszaigazoljuk.</p>
           </details>
           <details>
             <summary>Hibát találtam, vagy hamis kártyára gyanakszom &mdash; kihez forduljak?</summary>
@@ -181,5 +182,16 @@ dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
 </footer>
 
 <script src="/menu.js?v=2"></script>
+<script>
+  // #fiok-torles / #delete-account linkről (Google Play fióktörlési URL) a kérdés nyitva jelenik meg.
+  (function () {
+    function openFromHash() {
+      var el = location.hash && document.getElementById(location.hash.slice(1));
+      if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView(); }
+    }
+    openFromHash();
+    window.addEventListener('hashchange', openFromHash);
+  })();
+</script>
 </body>
 </html>

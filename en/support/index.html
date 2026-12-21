@@ -153,9 +153,10 @@ dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
             <summary>Where is my data stored?</summary>
             <p>Your account and collection data are stored on AWS infrastructure in the EU (the Stockholm region). Card payments are handled by Stripe, and we never see your card numbers. The full list of what we store, why, and who processes it is in the <a href="../privacy/">Privacy Policy</a>.</p>
           </details>
-          <details>
+          <details id="delete-account">
             <summary>How do I delete my account and my data?</summary>
             <p>Open the app and go to Settings &rarr; Delete Account. This permanently deletes your account, your collection and your points, and it can't be undone. The printed cards you scanned can't be added by anyone else afterwards. Order and invoice records are kept for eight years, as the law requires, and scan and bid history is kept without your name. If you signed in with Apple, the app also asks you to confirm in the Apple window, which disconnects CardPrime from your Apple ID.</p>
+            <p>You can also ask without the app: if you no longer have it or can't sign in, email <a href="mailto:info@cardprime.io?subject=Account%20deletion">info@cardprime.io</a> from the address you signed up with and ask us to delete your account. We delete the same data as the in-app option within one month and confirm by email.</p>
           </details>
           <details>
             <summary>I found a bug or suspect a counterfeit card &mdash; who do I contact?</summary>
@@ -181,5 +182,16 @@ dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
 </footer>
 
 <script src="/menu.js?v=2"></script>
+<script>
+  // #fiok-torles / #delete-account linkről (Google Play fióktörlési URL) a kérdés nyitva jelenik meg.
+  (function () {
+    function openFromHash() {
+      var el = location.hash && document.getElementById(location.hash.slice(1));
+      if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView(); }
+    }
+    openFromHash();
+    window.addEventListener('hashchange', openFromHash);
+  })();
+</script>
 </body>
 </html>
