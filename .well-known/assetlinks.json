@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.cardprime.app",
+      "sha256_cert_fingerprints": [
+        "89:5D:89:A2:85:53:83:B0:47:7D:DA:5E:B6:4D:77:4A:5F:B9:30:D0:5C:0E:6E:29:D0:20:5E:B6:C6:29:C4:EC",
+        "A7:E2:D9:74:70:31:5E:49:35:20:8E:57:2E:F6:9B:41:48:22:14:FD:D5:6E:FD:CD:6E:05:3E:D7:E1:CE:37:69"
+      ]
+    }
+  }
+]
