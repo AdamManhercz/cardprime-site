@@ -1,6 +1,9 @@
 /.well-known/apple-app-site-association
   Content-Type: application/json
 
+/.well-known/assetlinks.json
+  Content-Type: application/json
+
 # Admin portal — not linked from anywhere on the site. Real protection is the Cognito
 # login enforced by the backend (POST /admin, separate admin user pool); these headers
 # only keep it out of search engines, frames and caches.
