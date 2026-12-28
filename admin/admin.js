@@ -377,7 +377,7 @@
   // (demo_app src/i18n/hu/weekly.ts): ha ott változik egy cím vagy kérdés, itt is kell.
   var WEEKLY_KINDS = { duel: 'Design-párbaj', top3: 'Top 3 választás', survey: 'Kérdőív' };
   var WEEKLY_TITLES = {
-    w1_duel: 'Insert-párbaj', w1_top3: 'Egy kártya, hét arc', w1_survey: 'Első benyomások',
+    w1_duel: 'Insert-párbaj', w1_top3: 'Hét játékos, hét arc', w1_survey: 'Első benyomások',
     w2_duel: 'Parallel-párbaj', w2_top3: 'A legjobb parallel', w2_survey: 'Gyűjtés és csomagok',
     w3_duel: 'A fiatalok párbaja', w3_top3: 'Future Wave Top 3', w3_survey: 'Aukciók és nyeremények',
     w4_duel: 'Döntő párbaj', w4_top3: 'A szezon kártyája', w4_survey: 'Szezonzáró'
@@ -396,6 +396,12 @@
     auction_interest: { prompt: 'Mennyire érdekelnek a kártyaaukciók?', scale: ['Egyáltalán nem', 'Nagyon'] },
     buy_more: { prompt: 'Mitől bontanál több csomagot?', options: ['Több játékostól', 'Ritkább kártyáktól', 'Több aláírt laptól', 'Alacsonyabb ártól', 'Csapatos szettektől'] },
     prize_wish: { prompt: 'Melyik nyereményt szeretnéd a legjobban?', options: ['Közös edzés a csapattal', 'Meccsjegyek', 'Dedikált ajándéktárgy', 'Egy ritka kártya'] },
+    // 4. hét, 2026-12-03 óta (backend/weekly_quests.py): új kérdések, új id-k.
+    series_rating: { prompt: 'Összességében hogy tetszett ez a sorozat?', scale: ['Egyáltalán nem', 'Nagyon'] },
+    next_series: { prompt: 'Részt vennél a következő sorozat nyereményjátékában?', options: ['Igen, biztosan', 'Talán', 'Valószínűleg nem'] },
+    wanted_feature: { prompt: 'Milyen funkciót szeretnél még az appban?', options: ['Kártyacsere', 'Több aukció', 'Statok és kvíz', 'Csapatkihívások', 'Digitális kártyák'] },
+    card_value: { prompt: 'Mennyire találod értékesnek a kártyákat?', scale: ['Egyáltalán nem', 'Nagyon értékesnek'] },
+    // A 4. hét régi kérdései (a teszt-szezon válaszai ezek alatt vannak).
     season_rating: { prompt: 'Összességében milyen volt ez a szezon?', scale: ['Gyenge', 'Kiváló'] },
     recommend: { prompt: 'Mennyire valószínű, hogy ajánlanád a CardPrime-ot egy barátodnak?', scale: ['Nem valószínű', 'Nagyon valószínű'] },
     next_season: { prompt: 'Játszol a következő szezonban is?', options: ['Igen, biztosan', 'Talán', 'Valószínűleg nem'] },
