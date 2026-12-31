@@ -23,6 +23,22 @@
   var packsById = {};
   var poolStock = null;
 
+  // Akciós címkék (mint az appban, src/screens/Shop/format.ts saleKind): a cédulára rajzolt
+  // kedvezmény. Az újévi −20,27% (2026-12-31) előbb jön, mert a 20%-os szabály kerekítve azt is
+  // elfogadná; forintra kerekített ár miatt ±0,02 tűréssel.
+  var SALE_TAGS = {
+    '2027': HU ? { src: '/assets/shop/sale-2027.webp', alt: '20,27% kedvezmény' }
+               : { src: '/assets/shop/sale-2027-en.webp', alt: '20.27% off' },
+    '20': { src: '/assets/shop/sale-20.webp', alt: HU ? '20% kedvezmény' : '20% off' }
+  };
+  function saleKind(price, list) {
+    if (!list || !(price < list)) return null;
+    var off = 1 - price / list;
+    if (Math.abs(off * 10000 - 2027) <= 2) return '2027';
+    if (Math.round(off * 100) === 20) return '20';
+    return null;
+  }
+
   function qtyOf(card) { return parseInt(card.querySelector('[data-qty] output').textContent, 10) || 1; }
 
   // Hány darab fér még ebből a kosárba: a közös csomagkészlet (poolStock) és a rendelésenkénti
@@ -84,10 +100,19 @@
         s.textContent = pct + T.save;
         perEl.appendChild(s);
       }
-      // A −20%-os címke csak addig látszik, amíg az élő ár tényleg 20%-kal a rendes ár alatt van.
+      // Az akciós címke csak addig látszik, amíg az élő ár tényleg egy ismert akció mértékével
+      // van a rendes ár alatt; a kép a kedvezménytől függ (−20% vagy −20,27%).
       var saleEl = card.querySelector('[data-sale]');
       var list = parseInt(card.getAttribute('data-list-price'), 10);
-      if (saleEl && list) saleEl.hidden = Math.round((1 - pack.priceCents / list) * 100) !== 20;
+      if (saleEl) {
+        var kind = saleKind(pack.priceCents, list);
+        if (kind) {
+          var tag = SALE_TAGS[kind];
+          if (saleEl.getAttribute('src') !== tag.src) saleEl.setAttribute('src', tag.src);
+          saleEl.alt = tag.alt;
+        }
+        saleEl.hidden = !kind;
+      }
       var stockEl = card.querySelector('[data-stock]');
       if (stockEl) {
         stockEl.hidden = !(pack.stock > 0 && pack.stock <= 10);
