@@ -13,6 +13,8 @@
   --gold: #E9C46A;
   --stripe: linear-gradient(90deg, #7C3AED, #0891B2);
   --line: rgba(245,245,247,.12);
+  --ok: #4ADE80;
+  --bad: #F87171;
 }
 body { background: var(--sc-canvas); color: var(--sc-ink); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -142,6 +144,20 @@ body.menu-open .dock { opacity: 0; pointer-events: none; }
 .legal td { padding: 14px 16px; border-top: 1px solid var(--line); vertical-align: top; }
 .legal td:first-child { color: var(--sc-ink); font-weight: 500; }
 
+/* Támogatott telefonok (/devices/, 2027-01-02): kétoszlopos tábla, telefonon sem kell vízszintes görgetés */
+.legal h3 { font: 600 var(--sc-t-lg)/1.2 var(--sc-font-display); color: var(--sc-ink); margin: var(--sc-6) 0 0; scroll-margin-top: 88px; }
+.legal .dev-table { min-width: 0; }
+.legal .dev-table td:last-child { width: 48%; }
+.dev-sum { font-size: var(--sc-t-sm); }
+.dev-sub { margin: var(--sc-5) 0 0; }
+.dev-st { display: inline-flex; gap: .4em; align-items: baseline; font-weight: 600; white-space: nowrap; }
+.dev-st--ok { color: var(--ok); }
+.dev-st--part { color: var(--gold); }
+.dev-st--no { color: var(--bad); }
+.legal .dev-legend { list-style: none; padding: 0; display: grid; gap: var(--sc-3); }
+.legal .dev-legend li { display: grid; grid-template-columns: 13em minmax(0, 1fr); gap: 12px; margin: 0; }
+@media (max-width: 560px) { .legal .dev-legend li { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+
 .related { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: var(--sc-8); }
 .related a { display: grid; align-content: start; gap: 6px; padding: var(--sc-5); border-radius: 12px; background: var(--sc-surface);
              border: 1px solid var(--line); text-decoration: none; color: var(--sc-ink); transition: border-color .25s; }
@@ -185,9 +201,14 @@ body.menu-open .dock { opacity: 0; pointer-events: none; }
 .btn--store { padding: 18px 28px; font-size: 17px; gap: 12px; }
 .btn--store svg { width: 22px; height: 22px; }
 /* A letöltés gomb a szöveghasáb közepén */
-.store-cta { display: flex; justify-content: center; width: 100%; max-width: 52ch; }
+.store-cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; width: 100%; max-width: 52ch; }
+/* Alatta: link a támogatott telefonok oldalra (2027-01-02) */
+.store-note { width: 100%; max-width: 52ch; text-align: center; font-size: var(--sc-t-sm); color: var(--sc-ink-soft); }
+.store-note a { color: var(--sc-accent); text-underline-offset: 3px; }
 /* Kép nélküli, egyoszlopos változat (az app oldal) */
 .soon--solo .soon__in { grid-template-columns: minmax(0, 1fr); }
+/* Laptopon a gombok, a telefonlista-link és a pontok az oldal közepén (2027-01-02); a címsor balra marad */
+.soon--solo .store-cta, .soon--solo .store-note, .soon--solo .soon__facts { justify-self: center; }
 .soon__facts { list-style: none; margin: var(--sc-3) 0 0; padding: 0; display: grid; gap: 0; width: 100%; max-width: 52ch;
                border-top: 1px solid var(--line); }
 .soon__facts li { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line);
